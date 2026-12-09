@@ -14,7 +14,7 @@ import ResearchCatalogs from './pages/ResearchCatalogs.jsx';
 import { getDrugInfo, getCellLineInfo } from './data/entityMetadata.js';
 import './style.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
 const savedToken = sessionStorage.getItem('pathdsp_token');
 if (savedToken) {
   axios.defaults.headers.common.Authorization = `Bearer ${savedToken}`;

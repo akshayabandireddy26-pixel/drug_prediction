@@ -9,6 +9,7 @@ import duckdb
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -332,4 +333,15 @@ def export_prediction_history(user=Depends(require_user)):
         iter([output.getvalue()]),
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=pathdsp_prediction_history.csv"}
+    )
+
+
+# Serve the React frontend from the same Render service.
+FRONTEND_DIST = ROOT / "frontend" / "dist"
+
+if FRONTEND_DIST.exists():
+    app.mount(
+        "/",
+        StaticFiles(directory=FRONTEND_DIST, html=True),
+        name="frontend"
     )
