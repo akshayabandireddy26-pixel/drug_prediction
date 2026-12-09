@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import base64
 import hashlib
 import hmac
@@ -8,8 +9,9 @@ import sqlite3
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = ROOT / "data/processed/users.sqlite3"
-SECRET_PATH = ROOT / "data/processed/.pathdsp_auth_secret"
+DATA_DIR = Path(os.environ.get("PATHDSP_DATA_DIR", str(ROOT / "data" / "processed")))
+DB_PATH = DATA_DIR / "users.sqlite3"
+SECRET_PATH = DATA_DIR / ".pathdsp_auth_secret"
 
 def connect():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)

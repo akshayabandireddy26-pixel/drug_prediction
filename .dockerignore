@@ -1,0 +1,15 @@
+.venv
+venv
+__pycache__
+*.pyc
+.git
+.DS_Store
+frontend/node_modules
+frontend/dist
+backend/.venv
+
+# Exclude large research datasets
+data/*
+!data/processed/
+data/processed/*
+!data/processed/PathDSP_deployment.parquet

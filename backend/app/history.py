@@ -1,10 +1,11 @@
+import os
 import sqlite3
 import uuid
 from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_DIR = ROOT / "data" / "processed"
+DB_DIR = Path(os.environ.get("PATHDSP_DATA_DIR", str(ROOT / "data" / "processed")))
 DB_FILE = DB_DIR / "prediction_history.sqlite3"
 
 
