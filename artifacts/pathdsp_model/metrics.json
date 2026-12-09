@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "device": "mps",
+  "rows_total": 52120,
+  "train_rows": 36484,
+  "validation_rows": 5212,
+  "test_rows": 10424,
+  "drug_count": 152,
+  "cell_line_count": 390,
+  "feature_count": 1031,
+  "epochs_completed": 50,
+  "best_validation_mse": 0.9302928178290267,
+  "test_MAE": 0.7308214902877808,
+  "test_RMSE": 0.9897790046116978,
+  "test_R2": 0.833842933177948,
+  "test_Pearson_correlation": 0.9134354026320892,
+  "split_method": "random drug-cell pair split",
+  "scaling": "StandardScaler fitted on training split only"
+}

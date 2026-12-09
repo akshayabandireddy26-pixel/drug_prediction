@@ -1,0 +1,51 @@
+# Frontend and Python environments
+node_modules/
+.venv/
+backend/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets and environment files
+.env
+.env.*
+data/processed/.*_secret
+
+# Raw research datasets
+data/raw/*
+!data/raw/.gitkeep
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Large intermediate research files
+data/processed/*.csv
+data/processed/netpea/
+
+# Keep the compact deployment dataset
+!data/processed/PathDSP_deployment.parquet
+
+# Keep required trained model files
+!artifacts/pathdsp_model/pathdsp_model.pt
+!artifacts/pathdsp_model/feature_scaler.joblib
+
+# Original research source copies (not needed for deployment)
+artifacts/original_netpea/
+artifacts/original_pathdsp/
+
+# Generated frontend build
+frontend/dist/
+
+# Local backups and old backend version
+frontend/src/App.jsx.backup
+backend/app/main_before_deployment.py
+
+# Research outputs not required by the live API
+artifacts/pathdsp_model/test_predictions.csv
+artifacts/pathdsp_explanations/shap_values_sample.csv
+artifacts/pathdsp_explanations/explained_feature_values.csv
+artifacts/generalisation_validation/unseen_cell_lines_predictions.csv
+artifacts/generalisation_validation/unseen_drugs_predictions.csv
+data/processed/PID_196_pathways.gmt

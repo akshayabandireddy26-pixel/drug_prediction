@@ -1,0 +1,914 @@
+[
+  {
+    "drug_id":2157,
+    "drug_name":"A-366",
+    "putative_target":"EHMT1, EHMT2",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1910,
+    "drug_name":"ABT737",
+    "putative_target":"BCL2, BCL-XL,  BCL-W, BCL-B, BFL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1913,
+    "drug_name":"AGI-5198",
+    "putative_target":"IDH1 (R132H)",
+    "pathway":"Metabolism"
+  },
+  {
+    "drug_id":2039,
+    "drug_name":"AGK2",
+    "putative_target":"BAZ2A, BAZ2B",
+    "pathway":"Chromatin histone acetylation"
+  },
+  {
+    "drug_id":2045,
+    "drug_name":"AMG-319",
+    "putative_target":"PI3K (beta sparing)",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":2170,
+    "drug_name":"AT13148",
+    "putative_target":"AKT1",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":2109,
+    "drug_name":"AZ6102",
+    "putative_target":"TNKS1, TNKS2",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1250,
+    "drug_name":"AZ960",
+    "putative_target":"JAK2, JAK3",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1449,
+    "drug_name":"AZD1208",
+    "putative_target":"PIM1, PIM2, PIM3",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1463,
+    "drug_name":"AZD1332",
+    "putative_target":"NTRK1, NTRK2, NTRK3",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1915,
+    "drug_name":"AZD3759",
+    "putative_target":"EGFR",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":1786,
+    "drug_name":"AZD4547",
+    "putative_target":"FGFR1, FGFR2, FGFR3",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1706,
+    "drug_name":"AZD5153",
+    "putative_target":"BRD4",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1916,
+    "drug_name":"AZD5363",
+    "putative_target":"AKT1, AKT2, AKT3, ROCK2",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1401,
+    "drug_name":"AZD5438",
+    "putative_target":"CDK2",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1617,
+    "drug_name":"AZD5582",
+    "putative_target":"XIAP, cIAP",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1720,
+    "drug_name":"AZD5991",
+    "putative_target":"MCL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":2169,
+    "drug_name":"AZD6482",
+    "putative_target":"PI3Kbeta",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1917,
+    "drug_name":"AZD6738",
+    "putative_target":"ATR",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1022,
+    "drug_name":"AZD7762",
+    "putative_target":"CHEK1, CHEK2",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1059,
+    "drug_name":"AZD8055",
+    "putative_target":"MTORC1, MTORC2",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1918,
+    "drug_name":"AZD8186",
+    "putative_target":"PI3Kalpha, PI3Kbeta",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1032,
+    "drug_name":"Afatinib",
+    "putative_target":"EGFR, ERBB2",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":1912,
+    "drug_name":"Afuresertib",
+    "putative_target":"AKT1, AKT2, AKT3",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1051,
+    "drug_name":"Alisertib",
+    "putative_target":"AURKA",
+    "pathway":"Mitosis"
+  },
+  {
+    "drug_id":1021,
+    "drug_name":"Axitinib",
+    "putative_target":"PDGFR, KIT, VEGFR",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1086,
+    "drug_name":"BI-2536",
+    "putative_target":"PLK1, PLK2, PLK3",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":2043,
+    "drug_name":"BIBR-1532",
+    "putative_target":"TERT",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1249,
+    "drug_name":"BMS-345541",
+    "putative_target":"IKK-1, IKK-2",
+    "pathway":"Other"
+  },
+  {
+    "drug_id":1091,
+    "drug_name":"BMS-536924",
+    "putative_target":"IGF1R, IR",
+    "pathway":"IGF1R signaling"
+  },
+  {
+    "drug_id":2171,
+    "drug_name":"BMS-754807",
+    "putative_target":"IGF1R, IR",
+    "pathway":"IGF1R signaling"
+  },
+  {
+    "drug_id":1037,
+    "drug_name":"BX795",
+    "putative_target":"TBK1, PDK1 (PDPK1), IKK, AURKB, AURKC",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1502,
+    "drug_name":"Bicalutamide",
+    "putative_target":"AR",
+    "pathway":"Hormone-related"
+  },
+  {
+    "drug_id":1019,
+    "drug_name":"Bosutinib",
+    "putative_target":"SRC, ABL, TEC",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1581,
+    "drug_name":"Bromosporine",
+    "putative_target":"CECR2, BRD2, BRD4, BRD9",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1170,
+    "drug_name":"CCT-018159",
+    "putative_target":"HSP90",
+    "pathway":"Protein stability and degradation"
+  },
+  {
+    "drug_id":1067,
+    "drug_name":"CCT007093",
+    "putative_target":"PPM1D",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":2175,
+    "drug_name":"CHIR-99021",
+    "putative_target":"GSK3A, GSK3B",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":2158,
+    "drug_name":"CPI-637",
+    "putative_target":"EP300",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1003,
+    "drug_name":"Camptothecin",
+    "putative_target":"TOP1",
+    "pathway":"DNA replication"
+  },
+  {
+    "drug_id":1922,
+    "drug_name":"Cediranib",
+    "putative_target":"VEGFR, FLT1, FLT2, FLT3, FLT4, KIT, PDGFRB",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1083,
+    "drug_name":"Crizotinib",
+    "putative_target":"MET, ALK, ROS1",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1373,
+    "drug_name":"Dabrafenib",
+    "putative_target":"BRAF",
+    "pathway":"ERK MAPK signaling"
+  },
+  {
+    "drug_id":1248,
+    "drug_name":"Daporinad",
+    "putative_target":"NAMPT",
+    "pathway":"Metabolism"
+  },
+  {
+    "drug_id":1079,
+    "drug_name":"Dasatinib",
+    "putative_target":"ABL, SRC, Ephrins, PDGFR, KIT",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1180,
+    "drug_name":"Dinaciclib",
+    "putative_target":"CDK1, CDK2, CDK5, CDK9",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1069,
+    "drug_name":"EHT-1864",
+    "putative_target":"RAC1, RAC2, RAC3",
+    "pathway":"Cytoskeleton"
+  },
+  {
+    "drug_id":1237,
+    "drug_name":"EPZ004777",
+    "putative_target":"DOT1L",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1563,
+    "drug_name":"EPZ5676",
+    "putative_target":"DOT1L",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1593,
+    "drug_name":"Entinostat",
+    "putative_target":"HDAC1, HDAC3",
+    "pathway":"Chromatin histone acetylation"
+  },
+  {
+    "drug_id":1630,
+    "drug_name":"Entospletinib",
+    "putative_target":"SYK",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1168,
+    "drug_name":"Erlotinib",
+    "putative_target":"EGFR",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":2040,
+    "drug_name":"Foretinib",
+    "putative_target":"MET, KDR, TIE2, VEGFR3\/FLT4, RON, PDGFR, FGFR1, EGFR",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1925,
+    "drug_name":"GDC0810",
+    "putative_target":"ESR1, ESR2",
+    "pathway":"Hormone-related"
+  },
+  {
+    "drug_id":1583,
+    "drug_name":"GSK-LSD1",
+    "putative_target":"KDM1",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1093,
+    "drug_name":"GSK1904529A",
+    "putative_target":"IGF1R, IR",
+    "pathway":"IGF1R signaling"
+  },
+  {
+    "drug_id":1778,
+    "drug_name":"GSK2110183B",
+    "putative_target":"AKT1, AKT2, AKT3",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1927,
+    "drug_name":"GSK2578215A",
+    "putative_target":"LRRK2",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1618,
+    "drug_name":"GSK2606414",
+    "putative_target":"PERK",
+    "pathway":"Metabolism"
+  },
+  {
+    "drug_id":1192,
+    "drug_name":"GSK269962A",
+    "putative_target":"ROCK1, ROCK2",
+    "pathway":"Cytoskeleton"
+  },
+  {
+    "drug_id":1580,
+    "drug_name":"GSK2801",
+    "putative_target":"Not available",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":2359,
+    "drug_name":"GSK2830371",
+    "putative_target":"WIP1",
+    "pathway":"Other"
+  },
+  {
+    "drug_id":1627,
+    "drug_name":"GSK343",
+    "putative_target":"EZH2",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":2110,
+    "drug_name":"GSK591",
+    "putative_target":"PMRT5",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1023,
+    "drug_name":"GW441756",
+    "putative_target":"NTRK1",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1010,
+    "drug_name":"Gefitinib",
+    "putative_target":"EGFR",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":1624,
+    "drug_name":"I-BET-762",
+    "putative_target":"BRD2, BRD3, BRD4",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1928,
+    "drug_name":"I-BRD9",
+    "putative_target":"BRD9",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":2174,
+    "drug_name":"IOX2",
+    "putative_target":"EGLN1",
+    "pathway":"Other"
+  },
+  {
+    "drug_id":1576,
+    "drug_name":"IWP-2",
+    "putative_target":"PORCN",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1799,
+    "drug_name":"Ibrutinib",
+    "putative_target":"BTK",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1924,
+    "drug_name":"Ipatasertib",
+    "putative_target":"AKT1, AKT, AKT3",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1088,
+    "drug_name":"Irinotecan",
+    "putative_target":"TOP1",
+    "pathway":"DNA replication"
+  },
+  {
+    "drug_id":2172,
+    "drug_name":"JQ1",
+    "putative_target":"BRD2, BRD3, BRD4, BRDT",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1030,
+    "drug_name":"KU-55933",
+    "putative_target":"ATM",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1557,
+    "drug_name":"LCL161",
+    "putative_target":"XIAP, IAP1, IAP2",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1598,
+    "drug_name":"LGK974",
+    "putative_target":"PORCN",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1843,
+    "drug_name":"LMP744",
+    "putative_target":"TOP1",
+    "pathway":"DNA replication"
+  },
+  {
+    "drug_id":1852,
+    "drug_name":"LY2109761",
+    "putative_target":"TGFB1",
+    "pathway":"Other"
+  },
+  {
+    "drug_id":1558,
+    "drug_name":"Lapatinib",
+    "putative_target":"EGFR, ERBB2",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":1020,
+    "drug_name":"Lenalidomide",
+    "putative_target":"CRBN",
+    "pathway":"Protein stability and degradation"
+  },
+  {
+    "drug_id":1024,
+    "drug_name":"Lestaurtinib",
+    "putative_target":"FLT3, JAK2, NTRK1, NTRK2, NTRK3",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1510,
+    "drug_name":"Linsitinib",
+    "putative_target":"IGF1R",
+    "pathway":"IGF1R signaling"
+  },
+  {
+    "drug_id":1862,
+    "drug_name":"MG-132",
+    "putative_target":"Proteasome, CAPN1",
+    "pathway":"Protein stability and degradation"
+  },
+  {
+    "drug_id":1996,
+    "drug_name":"MIM1",
+    "putative_target":"MCL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1931,
+    "drug_name":"MIRA-1",
+    "putative_target":"TP53",
+    "pathway":"p53 pathway"
+  },
+  {
+    "drug_id":1179,
+    "drug_name":"MK-1775",
+    "putative_target":"WEE1, PLK1",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1053,
+    "drug_name":"MK-2206",
+    "putative_target":"AKT1, AKT2",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":2046,
+    "drug_name":"MK-8776",
+    "putative_target":"CHEK1, CHEK2, CDK2",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1629,
+    "drug_name":"ML323",
+    "putative_target":"USP1, UAF1",
+    "pathway":"Protein stability and degradation"
+  },
+  {
+    "drug_id":1854,
+    "drug_name":"MN-64",
+    "putative_target":"TNKS1, TNKS2",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1029,
+    "drug_name":"Motesanib",
+    "putative_target":"VEGFR, RET, KIT, PDGFR",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1932,
+    "drug_name":"NVP-ADW742",
+    "putative_target":"IGF1R",
+    "pathway":"IGF1R signaling"
+  },
+  {
+    "drug_id":1011,
+    "drug_name":"Navitoclax",
+    "putative_target":"BCL2, BCL-XL, BCL-W",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1177,
+    "drug_name":"Niraparib",
+    "putative_target":"PARP1, PARP2",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1853,
+    "drug_name":"OF-1",
+    "putative_target":"BRPF1B, BRPF2",
+    "pathway":"Chromatin histone acetylation"
+  },
+  {
+    "drug_id":1594,
+    "drug_name":"OSI-027",
+    "putative_target":"MTORC1, MTORC2",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1626,
+    "drug_name":"OTX015",
+    "putative_target":"BRD2, BRD3, BRD4",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1068,
+    "drug_name":"Obatoclax Mesylate",
+    "putative_target":"BCL2, BCL-XL, BCL-W, MCL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1017,
+    "drug_name":"Olaparib",
+    "putative_target":"PARP1, PARP2",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1919,
+    "drug_name":"Osimertinib",
+    "putative_target":"EGFR",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":1933,
+    "drug_name":"P22077",
+    "putative_target":"USP7, USP47",
+    "pathway":"Protein stability and degradation"
+  },
+  {
+    "drug_id":1621,
+    "drug_name":"PCI-34051",
+    "putative_target":"HDAC8, HDAC6, HDAC1",
+    "pathway":"Chromatin histone acetylation"
+  },
+  {
+    "drug_id":1049,
+    "drug_name":"PD173074",
+    "putative_target":"FGFR1, FGFR2, FGFR3",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1129,
+    "drug_name":"PF-4708671",
+    "putative_target":"S6K1",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":2173,
+    "drug_name":"PFI-1",
+    "putative_target":"BRD4",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1620,
+    "drug_name":"PFI3",
+    "putative_target":"Polybromo 1, SMARCA4, SMARCA2",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1036,
+    "drug_name":"PLX-4720",
+    "putative_target":"BRAF",
+    "pathway":"ERK MAPK signaling"
+  },
+  {
+    "drug_id":1631,
+    "drug_name":"PRT062607",
+    "putative_target":"SYK",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1054,
+    "drug_name":"Palbociclib",
+    "putative_target":"CDK4, CDK6",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1052,
+    "drug_name":"RO-3306",
+    "putative_target":"CDK1",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1625,
+    "drug_name":"RVX-208",
+    "putative_target":"BRD4",
+    "pathway":"Chromatin other"
+  },
+  {
+    "drug_id":1632,
+    "drug_name":"Ribociclib",
+    "putative_target":"CDK4, CDK6",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1817,
+    "drug_name":"Romidepsin",
+    "putative_target":"HDAC1, HDAC2, HDAC3, HDAC8",
+    "pathway":"Chromatin histone acetylation"
+  },
+  {
+    "drug_id":1175,
+    "drug_name":"Rucaparib",
+    "putative_target":"PARP1, PARP2",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1507,
+    "drug_name":"Ruxolitinib",
+    "putative_target":"JAK1, JAK2",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1025,
+    "drug_name":"SB216763",
+    "putative_target":"GSK3A, GSK3B",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1194,
+    "drug_name":"SB505124",
+    "putative_target":"TGFBR1, ACVR1B, ACVR1C",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1061,
+    "drug_name":"SB590885",
+    "putative_target":"BRAF",
+    "pathway":"ERK MAPK signaling"
+  },
+  {
+    "drug_id":1564,
+    "drug_name":"SCH772984",
+    "putative_target":"ERK1, ERK2",
+    "pathway":"ERK MAPK signaling"
+  },
+  {
+    "drug_id":1582,
+    "drug_name":"SGC-CBP30",
+    "putative_target":"EP300, CBP",
+    "pathway":"Chromatin histone acetylation"
+  },
+  {
+    "drug_id":2177,
+    "drug_name":"SGC0946",
+    "putative_target":"DOT1L",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1039,
+    "drug_name":"SL0101",
+    "putative_target":"RSK, AURKB, PIM1, PIM3",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1494,
+    "drug_name":"SN-38",
+    "putative_target":"TOP1",
+    "pathway":"DNA replication"
+  },
+  {
+    "drug_id":1849,
+    "drug_name":"Sabutoclax",
+    "putative_target":"BCL2,  BCL-XL,  BFL1, MCL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1549,
+    "drug_name":"Sapitinib",
+    "putative_target":"EGFR, ERBB2, ERBB3",
+    "pathway":"EGFR signaling"
+  },
+  {
+    "drug_id":1936,
+    "drug_name":"Savolitinib",
+    "putative_target":"MET",
+    "pathway":"RTK signaling"
+  },
+  {
+    "drug_id":1941,
+    "drug_name":"Sepantronium bromide",
+    "putative_target":"BIRC5",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1133,
+    "drug_name":"Serdemetan",
+    "putative_target":"MDM2",
+    "pathway":"p53 pathway"
+  },
+  {
+    "drug_id":1085,
+    "drug_name":"Sorafenib",
+    "putative_target":"PDGFR, KIT, VEGFR, RAF",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1149,
+    "drug_name":"TW 37",
+    "putative_target":"BCL2, BCL-XL, MCL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1259,
+    "drug_name":"Talazoparib",
+    "putative_target":"PARP1, PARP2",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1199,
+    "drug_name":"Tamoxifen",
+    "putative_target":"ESR1",
+    "pathway":"Hormone-related"
+  },
+  {
+    "drug_id":1016,
+    "drug_name":"Temsirolimus",
+    "putative_target":"MTOR",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1808,
+    "drug_name":"Topotecan",
+    "putative_target":"TOP1",
+    "pathway":"DNA replication"
+  },
+  {
+    "drug_id":1096,
+    "drug_name":"Tozasertib",
+    "putative_target":"AURKA, AURKB, AURKC, others",
+    "pathway":"Mitosis"
+  },
+  {
+    "drug_id":1939,
+    "drug_name":"UMI-77",
+    "putative_target":"MCL1",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":2159,
+    "drug_name":"UNC0379",
+    "putative_target":"SETD8",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":2038,
+    "drug_name":"UNC0638",
+    "putative_target":"G9A, GLP",
+    "pathway":"Chromatin histone methylation"
+  },
+  {
+    "drug_id":1553,
+    "drug_name":"Uprosertib",
+    "putative_target":"AKT1, AKT2, AKT3",
+    "pathway":"PI3K\/MTOR signaling"
+  },
+  {
+    "drug_id":1613,
+    "drug_name":"VE-822",
+    "putative_target":"ATR",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":2111,
+    "drug_name":"VE821",
+    "putative_target":"ATR",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1018,
+    "drug_name":"Veliparib",
+    "putative_target":"PARP1, PARP2",
+    "pathway":"Genome integrity"
+  },
+  {
+    "drug_id":1909,
+    "drug_name":"Venetoclax",
+    "putative_target":"BCL2",
+    "pathway":"Apoptosis regulation"
+  },
+  {
+    "drug_id":1033,
+    "drug_name":"Vismodegib",
+    "putative_target":"SMO",
+    "pathway":"Other"
+  },
+  {
+    "drug_id":1940,
+    "drug_name":"WIKI4",
+    "putative_target":"TNKS1, TNKS2",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1614,
+    "drug_name":"WZ4003",
+    "putative_target":"NUAK1, NUAK2",
+    "pathway":"Other, kinases"
+  },
+  {
+    "drug_id":1046,
+    "drug_name":"Wee1 Inhibitor",
+    "putative_target":"WEE1, CHEK1",
+    "pathway":"Cell cycle"
+  },
+  {
+    "drug_id":1622,
+    "drug_name":"Wnt-C59",
+    "putative_target":"PORCN",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1268,
+    "drug_name":"XAV939",
+    "putative_target":"TNKS1, TNKS2",
+    "pathway":"WNT signaling"
+  },
+  {
+    "drug_id":1239,
+    "drug_name":"YK-4-279",
+    "putative_target":"RNA helicase A",
+    "pathway":"Other"
+  },
+  {
+    "drug_id":1050,
+    "drug_name":"ZM447439",
+    "putative_target":"AURKA, AURKB",
+    "pathway":"Mitosis"
+  }
+]

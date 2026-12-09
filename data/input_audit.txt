@@ -1,0 +1,25 @@
+PathDSP input audit (initial inspection)
+Date: 2026-12-07
+
+GDSC2 fitted dose-response:
+- 242,036 rows
+- 969 unique SANGER_MODEL_ID values
+- 286 unique DRUG_NAME values
+
+RNA-seq matrix:
+- 695 cell-line columns
+- 397 of the 969 GDSC2 model IDs appear as RNA-seq columns
+
+Mutation archive:
+- 1,569 unique model IDs
+- 965 overlap GDSC2 model IDs
+
+CNV summary archive:
+- 1,507 unique model IDs
+- 961 overlap GDSC2 model IDs
+
+Important:
+- These are raw identifier overlaps, not complete row counts after all data quality checks.
+- The current GDSC2 release cohort does not itself establish the paper's 153-drug / 319-cell-line cohort.
+- Hallmark and C2 GMT files are not the exact 196 PID pathway collection used in the paper.
+- A valid PathDSP feature matrix must be created before model training. No training metrics have been generated.

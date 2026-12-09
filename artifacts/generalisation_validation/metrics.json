@@ -1,0 +1,32 @@
+[
+  {
+    "validation": "unseen_drugs",
+    "group_column": "drug",
+    "train_rows": 35191,
+    "validation_rows": 6712,
+    "test_rows": 10217,
+    "train_groups": 102,
+    "validation_groups": 19,
+    "test_groups": 31,
+    "best_epoch": 12,
+    "test_MAE": 1.8517420291900635,
+    "test_RMSE": 2.662023037736973,
+    "test_R2": -0.11262762546539307,
+    "test_Pearson": 0.3487301880665776
+  },
+  {
+    "validation": "unseen_cell_lines",
+    "group_column": "cell",
+    "train_rows": 35437,
+    "validation_rows": 6361,
+    "test_rows": 10322,
+    "train_groups": 265,
+    "validation_groups": 47,
+    "test_groups": 78,
+    "best_epoch": 8,
+    "test_MAE": 1.0713282823562622,
+    "test_RMSE": 1.437342013094591,
+    "test_R2": 0.6501233577728271,
+    "test_Pearson": 0.8100749368722207
+  }
+]
