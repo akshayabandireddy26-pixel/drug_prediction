@@ -3,7 +3,22 @@ import json, sys, html
 import numpy as np
 import pandas as pd
 import streamlit as st
+import extra_streamlit_components as stx
+from datetime import datetime, timedelta
 import torch, duckdb, joblib
+from backend.app.auth import (
+    initialise_auth,
+    create_user,
+    authenticate_user,
+    issue_token,
+    verify_token
+)
+
+from backend.app.history import (
+    initialise_history,
+    save_prediction,
+    list_predictions
+)
 
 ROOT = Path(__file__).resolve().parent
 MODEL_DIR = ROOT / "artifacts" / "pathdsp_model"
@@ -19,9 +34,15 @@ CELL_FILE = ROOT / "frontend" / "src" / "data" / "cellLineDatabase.json"
 sys.path.insert(0, str(ROOT))
 from backend.app.model import PathDSPFNN
 from backend.app.auth import initialise_auth, create_user, authenticate_user
-from backend.app.history import initialise_history, save_prediction, list_predictions
-
+from backend.app.auth import (
+    initialise_auth,
+    create_user,
+    authenticate_user,
+    issue_token,
+    verify_token
+)
 st.set_page_config(page_title="PathDSP | Drug Sensitivity", page_icon="🧬", layout="wide")
+cookie_manager = stx.CookieManager(key="pathdsp_cookie_manager")
 st.markdown('''
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -137,47 +158,170 @@ def predict_value(drug, cell, resources):
         predicted = float(model(torch.tensor(scaler.transform(x), dtype=torch.float32)).item())
     return predicted, actual
 
+
 def login_screen():
     left, right = st.columns([.95, 1.05], gap="large")
+
     with left:
         st.markdown('<div class="pd-panel">', unsafe_allow_html=True)
         st.markdown("## 🧬 PathDSP")
-        st.markdown('<span class="pd-eyebrow">RESEARCH WORKSPACE ACCESS</span>', unsafe_allow_html=True)
+        st.markdown(
+            '<span class="pd-eyebrow">RESEARCH WORKSPACE ACCESS</span>',
+            unsafe_allow_html=True
+        )
+
         login_tab, register_tab = st.tabs(["Sign in", "Create account"])
+
         with login_tab:
             with st.form("login_form"):
-                email = st.text_input("Email address", placeholder="you@example.com")
-                password = st.text_input("Password", type="password")
-                submit = st.form_submit_button("Sign in to PathDSP", use_container_width=True)
+                email = st.text_input(
+                    "Email address",
+                    placeholder="you@example.com"
+                )
+                password = st.text_input(
+                    "Password",
+                    type="password"
+                )
+                remember_me = st.checkbox(
+                    "Remember me on this device"
+                )
+                submit = st.form_submit_button(
+                    "Sign in to PathDSP",
+                    use_container_width=True
+                )
+
+            
+                
             if submit:
                 try:
                     user = authenticate_user(email.strip(), password)
-                    if user: st.session_state.user = user; st.rerun()
-                    else: st.error("Incorrect email or password.")
-                except Exception as e: st.error(str(e))
+
+                    if user:
+                        st.session_state.user = user
+                        st.session_state.remember_me = remember_me
+
+                        if remember_me:
+                            token = issue_token(user, remember=True)
+
+                            cookie_manager.set(
+                                "pathdsp_token",
+                                token,
+                                expires_at=datetime.now() + timedelta(days=30)
+                            )
+                        else:
+                            cookie_manager.delete("pathdsp_token")
+
+                        st.success("Login successful!")
+                        st.rerun()
+
+                    else:
+                        st.error("Incorrect email or password.")
+
+                except Exception as e:
+                    st.error(str(e))
+
+
         with register_tab:
             with st.form("register_form"):
                 name = st.text_input("Full name")
                 new_email = st.text_input("Email address")
-                pw = st.text_input("Password (minimum 10 characters)", type="password")
-                confirm = st.text_input("Confirm password", type="password")
-                create = st.form_submit_button("Create account", use_container_width=True)
-            if create:
-                if len(name.strip()) < 2: st.error("Please enter your full name.")
-                elif len(pw) < 10: st.error("For a new account, password must contain at least 10 characters.")
-                elif pw != confirm: st.error("Passwords do not match.")
-                else:
-                    try: create_user(name.strip(), new_email.strip(), pw); st.success("Account created. Please sign in.")
-                    except Exception as e: st.error(str(e))
-        st.markdown('<p class="pd-note">🛡 Secure account access · Research use only</p>', unsafe_allow_html=True)
-    with right:
-        st.markdown('<div class="pd-art"><span class="pd-eyebrow">CANCER PHARMACOGENOMICS</span><h2>Understand the<br>pathways behind<br>drug response.</h2><p>Explore multi-omics data, deep learning predictions and explainable AI in one research workspace.</p><div class="pd-tags"><span>CHEM</span><span>DG-Net</span><span>EXP</span><span>MUT-Net</span><span>CNV-Net</span></div><small>⚗ PathDSP · Research prototype</small></div>', unsafe_allow_html=True)
+                pw = st.text_input(
+                    "Password (minimum 10 characters)",
+                    type="password"
+                )
+                confirm = st.text_input(
+                    "Confirm password",
+                    type="password"
+                )
 
-if "user" not in st.session_state: st.session_state.user = None
+                create = st.form_submit_button(
+                    "Create account",
+                    use_container_width=True
+                )
+
+            if create:
+                if len(name.strip()) < 2:
+                    st.error("Please enter your full name.")
+
+                elif len(pw) < 10:
+                    st.error(
+                        "For a new account, password must contain "
+                        "at least 10 characters."
+                    )
+
+                elif pw != confirm:
+                    st.error("Passwords do not match.")
+
+                else:
+                    try:
+                        create_user(
+                            name.strip(),
+                            new_email.strip(),
+                            pw
+                        )
+                        st.success(
+                            "Account created. Please sign in."
+                        )
+
+                    except Exception as e:
+                        st.error(str(e))
+
+        st.markdown(
+            '<p class="pd-note">'
+            '🛡 Secure account access · Research use only'
+            '</p>',
+            unsafe_allow_html=True
+        )
+
+    with right:
+        st.markdown(
+            '<div class="pd-art">'
+            '<span class="pd-eyebrow">CANCER PHARMACOGENOMICS</span>'
+            '<h2>Understand the<br>pathways behind<br>drug response.</h2>'
+            '<p>Explore multi-omics data, deep learning predictions '
+            'and explainable AI in one research workspace.</p>'
+            '<div class="pd-tags">'
+            '<span>CHEM</span><span>DG-Net</span><span>EXP</span>'
+            '<span>MUT-Net</span><span>CNV-Net</span>'
+            '</div>'
+            '<small>⚗ PathDSP · Research prototype</small>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+
+
+
+if "user" not in st.session_state:
+    st.session_state.user = None
+
+# Restore login from a previously saved browser cookie.
 if not st.session_state.user:
-    try: initialise_auth(); initialise_history()
-    except Exception as e: st.error(f"Authentication database could not initialise: {e}"); st.stop()
-    login_screen(); st.stop()
+    try:
+        saved_cookies = cookie_manager.get_all()
+
+        if saved_cookies:
+            saved_token = saved_cookies.get("pathdsp_token")
+
+            if saved_token:
+                restored_user = verify_token(saved_token)
+
+                if restored_user:
+                    st.session_state.user = restored_user
+
+    except Exception:
+        pass
+
+if not st.session_state.user:
+    try:
+        initialise_auth()
+        initialise_history()
+    except Exception as e:
+        st.error(f"Authentication database could not initialise: {e}")
+        st.stop()
+
+    login_screen()
+    st.stop()
+
 
 try: R = load_resources()
 except Exception as e:
@@ -199,11 +343,23 @@ with st.sidebar:
                      type="primary" if st.session_state.page == item else "secondary"):
             st.session_state.page = item; st.rerun()
     st.markdown("---")
+    
     st.caption(f"Signed in: {user.get('full_name', user.get('email', 'Researcher'))}")
+
     if st.button("↪ Logout", use_container_width=True):
-        st.session_state.user = None; st.session_state.page = "Dashboard"; st.rerun()
+        try:
+            cookie_manager.delete("pathdsp_token")
+        except Exception:
+            pass
+
+        st.session_state.user = None
+        st.session_state.page = "Dashboard"
+        st.rerun()
+
     st.caption("PathDSP Research Prototype")
+
 page = st.session_state.page
+
 
 
 # DASHBOARD

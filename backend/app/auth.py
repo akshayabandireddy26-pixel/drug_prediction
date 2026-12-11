@@ -20,11 +20,27 @@ def connect():
     return con
 
 def get_secret():
+    # First use the permanent secret stored in Streamlit Cloud.
+    secret = os.environ.get("PATHDSP_AUTH_SECRET")
+
+    if not secret:
+        try:
+            import streamlit as st
+            secret = st.secrets.get("PATHDSP_AUTH_SECRET")
+        except Exception:
+            secret = None
+
+    if secret:
+        return str(secret).encode("utf-8")
+
+    # Local development fallback.
     SECRET_PATH.parent.mkdir(parents=True, exist_ok=True)
+
     if not SECRET_PATH.exists():
         SECRET_PATH.write_text(secrets.token_urlsafe(48))
         SECRET_PATH.chmod(0o600)
-    return SECRET_PATH.read_text().strip().encode()
+
+    return SECRET_PATH.read_text().strip().encode("utf-8")
 
 def initialise_auth():
     with connect() as con:
@@ -98,18 +114,33 @@ def authenticate_user(email, password):
         "email": row["email"]
     }
 
-def issue_token(user):
+
+def issue_token(user, remember=False):
+    expiry_seconds = (
+        60 * 60 * 24 * 30 if remember
+        else 60 * 60 * 12
+    )
+
     payload = {
         "sub": user["id"],
         "email": user["email"],
-        "exp": int(time.time()) + 60 * 60 * 12
+        "exp": int(time.time()) + expiry_seconds
     }
+
     body = base64.urlsafe_b64encode(
         json.dumps(payload, separators=(",", ":")).encode()
     ).rstrip(b"=")
-    signature = hmac.new(get_secret(), body, hashlib.sha256).digest()
-    signed = base64.urlsafe_b64encode(signature).rstrip(b"=")
+
+    signature = hmac.new(
+        get_secret(), body, hashlib.sha256
+    ).digest()
+
+    signed = base64.urlsafe_b64encode(
+        signature
+    ).rstrip(b"=")
+
     return (body + b"." + signed).decode()
+
 
 def verify_token(token):
     try:
