@@ -42,7 +42,6 @@ from backend.app.auth import (
     verify_token
 )
 st.set_page_config(page_title="PathDSP | Drug Sensitivity", page_icon="🧬", layout="wide")
-st.markdown('<div class="pd-drug-atmosphere" aria-hidden="true">\n<div class="pd-pathway-network">\n<svg viewBox="0 0 250 190" aria-hidden="true">\n<line x1="25" y1="35" x2="110" y2="80"/>\n<line x1="110" y1="80" x2="205" y2="35"/>\n<line x1="110" y1="80" x2="70" y2="165"/>\n<line x1="110" y1="80" x2="205" y2="145"/>\n<line x1="205" y1="35" x2="205" y2="145"/>\n<circle cx="25" cy="35" r="8"/>\n<circle cx="110" cy="80" r="11"/>\n<circle cx="205" cy="35" r="8"/>\n<circle cx="70" cy="165" r="8"/>\n<circle cx="205" cy="145" r="9"/>\n</svg>\n</div>\n<div class="pd-drug-molecule"></div>\n<div class="pd-cancer-cell"></div>\n<div class="pd-gene one"></div>\n<div class="pd-gene two"></div>\n<div class="pd-gene three"></div>\n<div class="pd-signal"></div>\n</div>', unsafe_allow_html=True)
 cookie_manager = stx.CookieManager(key="pathdsp_cookie_manager")
 st.markdown('''
 <style>
@@ -112,886 +111,630 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
 .pd-art{padding:30px;border-radius:22px;background:linear-gradient(145deg,#eee7ff,#f9e8f4 48%,#e4f8f3);min-height:400px;display:flex;flex-direction:column;justify-content:center}
 .pd-art h2{font-size:38px;line-height:1.12;color:#3a3268}
 
-/* ===== PathDSP Pastel Motion Effects ===== */
 
-@keyframes pdFadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+/* ===== PATHDSP PREMIUM PASTEL LOGIN ===== */
+
+@keyframes loginReveal {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
 }
+
+@keyframes cellBreathe {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.035); }
+}
+
+@keyframes pathwayPulse {
+    0%,100% { opacity:.4; }
+    50% { opacity:1; }
+}
+
+@keyframes dnaDrift {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-7px); }
+}
+
+/* All special backgrounds are restricted to the login screen. */
+.stApp:has(.pd-login-screen) {
+    background:
+        radial-gradient(ellipse at 12% 15%, #e8ddff 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 80%, #f9e1f0 0%, transparent 40%),
+        radial-gradient(ellipse at 55% 50%, #e1f5ef 0%, transparent 48%),
+        #f8f7fc !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stSidebar"] {
+    display:none;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stMain"] {
+    background:transparent !important;
+}
+
+.pd-login-screen {
+    display:none;
+}
+
+.pd-login-visual {
+    min-height:570px;
+    padding:20px;
+    border-radius:28px;
+    background:linear-gradient(145deg,#e9e0ff,#f8e7f3 55%,#e2f5ef);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+    animation:loginReveal .8s ease both;
+}
+
+.pd-login-visual svg {
+    width:100%;
+    max-height:350px;
+}
+
+.pd-login-visual .cell-core {
+    transform-origin:250px 170px;
+    animation:cellBreathe 5s ease-in-out infinite;
+}
+
+.pd-login-visual .path-node {
+    animation:pathwayPulse 3s ease-in-out infinite;
+}
+
+.pd-login-visual .dna-art {
+    animation:dnaDrift 5s ease-in-out infinite;
+}
+
+.pd-login-visual h2 {
+    font-size:29px;
+    line-height:1.25;
+    color:#403750;
+    margin:12px 0;
+}
+
+.pd-login-visual p {
+    color:#766c89;
+    line-height:1.7;
+    font-size:13px;
+}
+
+.pd-login-visual .science-tag {
+    display:inline-block;
+    padding:7px 12px;
+    margin:4px;
+    border-radius:20px;
+    background:#ffffffbb;
+    color:#715c99;
+    font-size:10px;
+    font-weight:700;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] {
+    background:#ffffffed;
+    border:1px solid #ffffff;
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 16px 45px rgba(105,78,145,.11);
+    animation:loginReveal .8s ease both;
+}
+
+.stApp:has(.pd-login-screen) h1,
+.stApp:has(.pd-login-screen) h2,
+.stApp:has(.pd-login-screen) h3 {
+    color:#403750 !important;
+}
+
+.stApp:has(.pd-login-screen) .stTextInput input {
+    min-height:46px;
+    border-radius:12px !important;
+    background:#fbfaff !important;
+    border:1px solid #e7def5 !important;
+}
+
+.stApp:has(.pd-login-screen) .stTextInput input:focus {
+    border-color:#a88bd8 !important;
+    box-shadow:0 0 0 3px #8768dc19 !important;
+}
+
+.stApp:has(.pd-login-screen) .stFormSubmitButton button {
+    min-height:47px;
+    border-radius:12px !important;
+    background:linear-gradient(100deg,#8768dc,#b17bc8) !important;
+    color:white !important;
+    box-shadow:0 7px 18px #8768dc30;
+    transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.stApp:has(.pd-login-screen) .stFormSubmitButton button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 10px 23px #8768dc40;
+}
+
+.stApp:has(.pd-login-screen) [data-baseweb="tab-list"] {
+    gap:10px;
+}
+
+.stApp:has(.pd-login-screen) [data-baseweb="tab"] {
+    border-radius:10px;
+}
+
+@media(max-width:800px) {
+    .pd-login-visual {
+        min-height:350px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .pd-login-visual *,
+    .stApp:has(.pd-login-screen) * {
+        animation:none !important;
+        transition:none !important;
+    }
+}
+
+
+/* PATHDSP SAFE BACKGROUND ANIMATIONS */
 
 @keyframes pdFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(12px, -22px, 0) rotate(8deg); }
 }
-
+@keyframes pdDrift {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+}
 @keyframes pdGlow {
-    0%, 100% { box-shadow: 0 4px 18px rgba(135,104,220,.07); }
-    50% { box-shadow: 0 8px 28px rgba(135,104,220,.16); }
+    0%, 100% { opacity: .18; }
+    50% { opacity: .48; }
 }
 
-.pd-hero {
-    animation: pdFadeUp .8s ease both;
-    position: relative;
-    overflow: hidden;
-}
-
-.pd-hero::after {
-    content: "✧  ·  ✦  ·  ✧";
-    position: absolute;
-    right: 5%;
-    top: 20%;
-    color: #a58bd4;
-    font-size: 27px;
-    letter-spacing: 12px;
-    opacity: .55;
-    animation: pdFloat 4s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.pd-panel, .pd-entity, .pd-about {
-    animation: pdFadeUp .65s ease both;
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.pd-panel:hover, .pd-entity:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(110,85,155,.10);
-}
-
-div[data-testid="stMetric"] {
-    animation: pdFadeUp .7s ease both, pdGlow 4s ease-in-out infinite;
-    transition: transform .3s ease;
-}
-
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-5px);
-}
-
-.stButton > button,
-.stFormSubmitButton > button,
-.stDownloadButton > button {
-    transition: transform .25s ease, box-shadow .25s ease,
-                background .25s ease !important;
-}
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover,
-.stDownloadButton > button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 17px rgba(128,104,189,.22);
-}
-
-.pd-art {
-    animation: pdFadeUp .9s ease both;
-}
-
-.pd-art h2 {
-    animation: pdFloat 5s ease-in-out infinite;
-}
-
-.pd-eyebrow {
-    animation: pdFadeUp .7s ease both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-
-/* ===== PathDSP GLOBAL ANIMATION SYSTEM ===== */
-
-@keyframes pathPageEnter {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pathFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes pathFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-12px); }
-}
-
-@keyframes pathPulse {
-    0%, 100% { box-shadow: 0 4px 18px rgba(135,104,220,.08); }
-    50% { box-shadow: 0 10px 30px rgba(135,104,220,.20); }
-}
-
-@keyframes pathShine {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
-}
-
-@keyframes pathPop {
-    0% { opacity: 0; transform: scale(.94); }
-    70% { transform: scale(1.015); }
-    100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes pathSlideRight {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-/* Every page */
-.stApp {
-    animation: pathFadeIn .6s ease both;
-}
-
-.main .block-container {
-    animation: pathPageEnter .75s cubic-bezier(.2,.7,.2,1) both;
-}
-
-/* Content sections and columns */
-[data-testid="stVerticalBlock"] > div {
-    animation: pathFadeIn .65s ease both;
-}
-
-[data-testid="stHorizontalBlock"] {
-    animation: pathPageEnter .7s ease both;
-}
-
-/* Sidebar and navigation */
-[data-testid="stSidebar"] {
-    animation: pathSlideRight .7s ease both;
-}
-
-[data-testid="stSidebar"] [data-testid="stButton"] > button {
-    transition: all .3s ease !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stButton"] > button:hover {
-    transform: translateX(6px) !important;
-}
-
-/* Login page and forms */
-[data-testid="stForm"],
-[data-testid="stVerticalBlockBorderWrapper"],
-[data-testid="stDialog"] {
-    animation: pathPop .8s cubic-bezier(.2,.7,.2,1) both;
-    transition: box-shadow .3s ease, transform .3s ease;
-}
-
-[data-testid="stForm"]:hover,
-[data-testid="stVerticalBlockBorderWrapper"]:hover {
-    box-shadow: 0 12px 32px rgba(135,104,220,.12);
-}
-
-/* Inputs */
-.stTextInput input,
-.stTextArea textarea,
-.stNumberInput input,
-.stSelectbox [data-baseweb="select"] > div {
-    transition: border-color .3s ease, box-shadow .3s ease,
-                transform .3s ease !important;
-}
-
-.stTextInput input:focus,
-.stTextArea textarea:focus,
-.stNumberInput input:focus {
-    box-shadow: 0 0 0 4px rgba(135,104,220,.13) !important;
-    border-color: #a58bd4 !important;
-}
-
-/* All buttons */
-.stButton > button,
-.stFormSubmitButton > button,
-.stDownloadButton > button,
-[data-testid="stPopover"] button {
-    transition: all .3s cubic-bezier(.2,.7,.2,1) !important;
-    position: relative;
-    overflow: hidden;
-}
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover,
-.stDownloadButton > button:hover {
-    transform: translateY(-3px) scale(1.015) !important;
-    box-shadow: 0 8px 22px rgba(128,104,189,.25) !important;
-}
-
-/* Metrics */
-div[data-testid="stMetric"] {
-    animation: pathPop .8s ease both, pathPulse 4s ease-in-out infinite;
-    transition: transform .3s ease;
-}
-
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-6px) scale(1.02);
-}
-
-/* Custom PathDSP cards */
-.pd-hero,
-.pd-panel,
-.pd-entity,
-.pd-about,
-.pd-art {
-    animation: pathPageEnter .8s ease both;
-    transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.pd-panel:hover,
-.pd-entity:hover,
-.pd-about:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(135,104,220,.13);
-}
-
-.pd-hero {
-    position: relative;
-    overflow: hidden;
-}
-
-.pd-hero::after {
-    content: "✧  ·  ✦  ·  ✧  ·  ✦";
-    position: absolute;
-    right: 5%;
-    top: 18%;
-    font-size: 25px;
-    letter-spacing: 9px;
-    color: #a58bd4;
-    opacity: .65;
-    pointer-events: none;
-    animation: pathFloat 4s ease-in-out infinite;
-}
-
-/* Result sections */
-[data-testid="stAlert"],
-[data-testid="stDataFrame"],
-[data-testid="stTable"],
-[data-testid="stPlotlyChart"],
-[data-testid="stImage"] {
-    animation: pathPop .8s ease both;
-}
-
-/* Headings */
-h1, h2, h3 {
-    animation: pathSlideRight .65s ease both;
-}
-
-/* Tabs */
-button[data-baseweb="tab"] {
-    transition: all .3s ease !important;
-}
-
-button[data-baseweb="tab"]:hover {
-    transform: translateY(-2px);
-}
-
-/* Expander */
-[data-testid="stExpander"] {
-    transition: box-shadow .3s ease;
-}
-
-[data-testid="stExpander"]:hover {
-    box-shadow: 0 6px 20px rgba(135,104,220,.10);
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-
-/* ===== VISIBLE ANIMATED PASTEL BACKGROUND ===== */
-
-@keyframes pdBackgroundMove {
-    0%   { background-position: 0% 0%, 100% 100%, 50% 50%; }
-    50%  { background-position: 100% 50%, 0% 20%, 80% 80%; }
-    100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
-}
-
-@keyframes pdOrbOne {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(65px, 45px) scale(1.18); }
-}
-
-@keyframes pdOrbTwo {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-55px, -40px) scale(1.2); }
-}
-
-.stApp {
-    background-color: #f8f7fb !important;
-    background-image:
-        radial-gradient(ellipse at 12% 18%, rgba(190, 166, 245, .30), transparent 38%),
-        radial-gradient(ellipse at 88% 75%, rgba(245, 177, 215, .27), transparent 40%),
-        radial-gradient(ellipse at 55% 45%, rgba(145, 224, 204, .20), transparent 42%) !important;
-    background-size: 160% 160%, 170% 170%, 150% 150% !important;
-    animation: pdBackgroundMove 16s ease-in-out infinite !important;
-    background-attachment: fixed !important;
-}
-
-[data-testid="stAppViewContainer"] {
-    background: transparent !important;
-}
-
-[data-testid="stHeader"] {
-    background: transparent !important;
-}
-
-/* Soft moving pastel light effects */
-[data-testid="stAppViewContainer"]::before,
-[data-testid="stAppViewContainer"]::after {
-    content: "";
+.pd-drug-atmosphere {
     position: fixed;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    filter: blur(65px);
-    opacity: .32;
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
     z-index: 0;
 }
 
-[data-testid="stAppViewContainer"]::before {
-    background: #c7b3f3;
-    top: 12%;
-    left: 8%;
-    animation: pdOrbOne 12s ease-in-out infinite;
+.pd-drug-atmosphere > div {
+    position: absolute;
+    pointer-events: none;
+    animation: pdFloat 12s ease-in-out infinite;
 }
 
-[data-testid="stAppViewContainer"]::after {
-    background: #f3b8d9;
-    right: 8%;
-    bottom: 8%;
-    animation: pdOrbTwo 15s ease-in-out infinite;
+.pd-capsule {
+    width: 58px;
+    height: 23px;
+    border-radius: 30px;
+    border: 1px solid #c6a9e8;
+    background: linear-gradient(90deg, #e7d9ff 50%, #f7dced 50%);
+    opacity: .34;
 }
+.pd-capsule.one { top: 17%; left: 3%; }
+.pd-capsule.two { bottom: 14%; right: 5%; animation-delay: -5s; }
 
-/* Keep dashboard content above background effects */
-[data-testid="stMain"],
-[data-testid="stSidebar"] {
+.pd-cell {
+    width: 95px;
+    height: 95px;
+    border-radius: 48% 52% 60% 40%;
+    border: 2px solid #c9b5e9;
+    background: radial-gradient(circle, #f3dff2 0 18%, #e9ddfa 19% 42%, #eee6fa55 43%);
+    opacity: .22;
+    animation: pdGlow 7s ease-in-out infinite;
+}
+.pd-cell.one { top: 34%; right: 3%; }
+.pd-cell.two { bottom: 9%; left: 8%; animation-delay: -3s; }
+
+.pd-molecule {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #a9d8ca;
+    border-radius: 50%;
+    opacity: .28;
+}
+.pd-molecule::before,
+.pd-molecule::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #c5a9e8;
+    box-shadow: 28px 8px 0 #e9b9d8, 14px 35px 0 #a9d8ca;
+}
+.pd-molecule.one { top: 12%; right: 19%; }
+.pd-molecule.two { bottom: 20%; left: 28%; animation-delay: -6s; }
+
+.pd-dna {
+    width: 28px;
+    height: 125px;
+    right: 11%;
+    top: 48%;
+    opacity: .22;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0 9px,
+        #b69adf 10px 12px,
+        transparent 13px 19px
+    );
+    border-left: 3px solid #c6a9e8;
+    border-right: 3px solid #e8b8d8;
+    border-radius: 50%;
+    animation: pdDrift 14s ease-in-out infinite;
+}
+.pd-orb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #d9c7f2;
+    box-shadow: 0 0 22px #d9c7f2;
+    opacity: .35;
+}
+.pd-orb.one { top: 25%; left: 22%; }
+.pd-orb.two { bottom: 27%; right: 24%; animation-delay: -4s; }
+
+/* Keep all application content above the decorative layer. */
+.stApp [data-testid="stAppViewContainer"] {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+.stApp [data-testid="stMain"],
+.stApp [data-testid="stSidebar"] {
     position: relative;
     z-index: 1;
 }
+.stApp [data-testid="stVerticalBlockBorderWrapper"],
+.stApp div[data-testid="stMetric"],
+.stApp .pd-panel,
+.stApp .pd-entity,
+.stApp .pd-about {
+    background-color: #ffffff !important;
+}
+
+/* Keep the existing Design 2 illustration intact and readable. */
+.pd-login-visual {
+    position: relative;
+    isolation: isolate;
+}
+.pd-login-visual > * {
+    position: relative;
+    z-index: 1;
+}
+.pd-login-visual::before,
+.pd-login-visual::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle, #ffffff88, #d9c7f222 65%, transparent 70%);
+    animation: pdFloat 9s ease-in-out infinite;
+}
+.pd-login-visual::before { top: 5%; right: 4%; }
+.pd-login-visual::after { bottom: 5%; left: 3%; animation-delay: -4s; }
 
 @media (prefers-reduced-motion: reduce) {
-    .stApp,
-    [data-testid="stAppViewContainer"]::before,
-    [data-testid="stAppViewContainer"]::after {
+    .pd-drug-atmosphere *,
+    .pd-login-visual::before,
+    .pd-login-visual::after {
+        animation: none !important;
+    }
+}
+\n
+/* PATHDSP VISIBLE PASTEL SCIENTIFIC MOTION */
+
+@keyframes pdBackgroundFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(35px, -28px) scale(1.12); }
+}
+@keyframes pdBackgroundDrift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-32px) rotate(12deg); }
+}
+@keyframes pdBackgroundPulse {
+    0%, 100% { opacity: .45; }
+    50% { opacity: .9; }
+}
+
+/* Visible animated decoration behind the complete application. */
+.stApp {
+    position: relative;
+    isolation: isolate;
+}
+.stApp::before,
+.stApp::after {
+    content: "";
+    position: fixed;
+    display: block;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+}
+.stApp::before {
+    width: 230px;
+    height: 230px;
+    top: 12%;
+                                               irc                                               irc                             tion: pdBackgroundFloat 11s ease-in-out infinite;
+}
+.stApp::after {
+    width: 260px;
+    height: 260px;
+    bottom: 5%;
+    right: 1%;
+    background: radial-gradient(circle, #f0bddd 0%, #f8e1f0 45%, transparent 72%);
+    filter: blur(6px);
+    animation: pdBackgroundFloat 13s ease-in-out infinite reverse;
+}
+
+/* Keep the application content above the animated background. */
+.stApp [data-testid="stAppViewContainer"] {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+.stApp [data-testid="stMain"],
+.stApp [data-testid="stSidebar"] {
+    background: transparent;
+}
+
+/* Make existing decorative scientific objects easier to see. */
+.pd-drug-atmosphere {
+    z-index: 0 !important;
+}
+.pd-capsule {
+    opacity: .72 !important;
+    border-width: 2px !important;
+}
+.pd-cell {
+    opacity: .62 !important;
+    border-width: 2px !important;
+}
+.pd-molecule {
+    opacity: .65 !important;
+    border-width: 2px !important;
+}
+.pd-dna {
+    opacity: .58 !important;
+    border-left-width: 4px !important;
+    border-right-width: 4px !important;
+}
+
+/* Extra motion around the illustration, never over the login form. */
+.pd-login-visual {
+    position: relative;
+    overflow: hidden;
+}
+.pd-login-visual .cell-core {
+    animation: cellBreathe 3.5s ease-in-out infinite !important;
+}
+.pd-login-visual .path-node {
+    animation: pathwayPulse 1.8s ease-in-out infinite !important;
+}
+.pd-login-visual .dna-art {
+    animation: dnaDrift 3.5s ease-in-out infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stApp::before,
+    .stApp::after {
         animation: none !important;
     }
 }
 
 
-/* ===== PathDSP DRUG-THEME ANIMATIONS ===== */
+/* PATHDSP CANCER RESEARCH ANIMATION PACK */
 
-@keyframes pdDrugFloat {
-    0%,100% { transform: translateY(0) rotate(-12deg); }
-    50% { transform: translateY(-35px) rotate(12deg); }
+@keyframes pdCapsuleTravel {
+    0%,100% { transform: translate(0,0) rotate(-18deg); }
+    50% { transform: translate(18px,-30px) rotate(18deg); }
+}
+@keyframes pdCancerPulse {
+    0%,100% { transform: scale(.94) rotate(0deg); }
+    50% { transform: scale(1.08) rotate(8deg); }
+}
+@keyframes pdDnaMotion {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-35px) rotate(8deg); }
+}
+@keyframes pdMolecularGlow {
+    0%,100% { opacity:.45; filter:brightness(1); }
+    50% { opacity:1; filter:brightness(1.5); }
+}
+@keyframes pdParticleTravel {
+    0% { transform:translate(0,0); opacity:.2; }
+    50% { opacity:.9; }
+    100% { transform:translate(24px,-45px); opacity:.2; }
 }
 
-@keyframes pdCellFloat {
-    0%,100% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(25px,-35px) scale(1.12); }
-}
-
-@keyframes pdMoleculePulse {
-    0%,100% { opacity:.35; transform:scale(.85); }
-    50% { opacity:.9; transform:scale(1.15); }
-}
-
-@keyframes pdDnaMove {
-    from { transform:translateY(-50%) rotate(0deg); }
-    to { transform:translateY(-50%) rotate(360deg); }
-}
-
-@keyframes pdCapsuleDrift {
-    0% { transform:translate(0,0) rotate(-35deg); }
-    50% { transform:translate(35px,-45px) rotate(15deg); }
-    100% { transform:translate(0,0) rotate(-35deg); }
-}
-
+/* Keep decorations behind all content. */
 .pd-drug-atmosphere {
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    pointer-events:none;
-    z-index:0;
+    position:fixed !important;
+    inset:0 !important;
+    z-index:0 !important;
+    pointer-events:none !important;
+    overflow:hidden !important;
 }
-
-.pd-drug-atmosphere .pd-capsule {
-    position:absolute;
-    width:72px;
-    height:30px;
-    border:2px solid rgba(135,104,220,.35);
-    border-radius:30px;
-    background:linear-gradient(90deg,#d9ccfa 50%,#f6d6e9 50%);
-    box-shadow:0 5px 22px rgba(135,104,220,.12);
-}
-
-.pd-capsule.one {
-    top:20%;
-    left:5%;
-    animation:pdDrugFloat 9s ease-in-out infinite;
-}
-
-.pd-capsule.two {
-    right:8%;
-    top:58%;
-    transform:rotate(35deg);
-    animation:pdCapsuleDrift 13s ease-in-out infinite;
-}
-
-.pd-drug-atmosphere .pd-cell {
-    position:absolute;
-    width:100px;
-    height:100px;
-    border:2px solid rgba(101,203,181,.35);
-    border-radius:48% 52% 60% 40%;
-    background:radial-gradient(circle,rgba(238,143,199,.16) 0 18%,rgba(101,203,181,.08) 19% 100%);
-}
-
-.pd-cell.one {
-    top:65%;
-    left:20%;
-    animation:pdCellFloat 12s ease-in-out infinite;
-}
-
-.pd-cell.two {
-    top:12%;
-    right:20%;
-    width:65px;
-    height:65px;
-    animation:pdCellFloat 10s ease-in-out infinite reverse;
-}
-
-.pd-drug-atmosphere .pd-molecule {
-    position:absolute;
-    width:12px;
-    height:12px;
-    border-radius:50%;
-    background:#a58bd4;
-    box-shadow:0 0 0 7px rgba(165,139,212,.10),
-               25px 20px 0 -2px #ee8fc7,
-               50px 0 0 -2px #65cbb5,
-               25px -20px 0 -2px #77a9ed;
-    animation:pdMoleculePulse 4s ease-in-out infinite;
-}
-
-.pd-molecule.one { top:35%; right:12%; }
-.pd-molecule.two { bottom:18%; left:8%; animation-delay:2s; }
-
-.pd-drug-atmosphere .pd-dna {
-    position:absolute;
-    width:45px;
-    height:190px;
-    right:4%;
-    top:32%;
-    opacity:.23;
-    background:repeating-linear-gradient(
-        to bottom,
-        transparent 0 10px,
-        #8768dc 11px 13px,
-        transparent 14px 22px
-    );
-    border-left:3px solid #ee8fc7;
-    border-right:3px solid #65cbb5;
-    border-radius:50%;
-    animation:pdDnaMove 18s linear infinite;
-}
-
-.pd-drug-atmosphere .pd-orb {
-    position:absolute;
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:#ee8fc7;
-    box-shadow:0 0 18px 5px rgba(238,143,199,.22);
-    animation:pdCellFloat 8s ease-in-out infinite;
-}
-
-.pd-orb.one { top:42%; left:42%; }
-.pd-orb.two { bottom:28%; right:35%; animation-delay:2s; }
-
-[data-testid="stMain"],
-[data-testid="stSidebar"],
-[data-testid="stHeader"] {
+.stApp [data-testid="stAppViewContainer"],
+.stApp [data-testid="stMain"],
+.stApp [data-testid="stSidebar"] {
     position:relative;
     z-index:1;
 }
 
-@media(prefers-reduced-motion:reduce) {
-    .pd-drug-atmosphere *,
-    .pd-drug-atmosphere {
-        animation:none !important;
-    }
-}
-
-
-/* ===== PATHDSP ADVANCED SCIENTIFIC ANIMATIONS ===== */
-
-@keyframes pdOrbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes pdBubbleRise {
-    0% { transform: translateY(40px) scale(.7); opacity: 0; }
-    20% { opacity: .65; }
-    80% { opacity: .45; }
-    100% { transform: translateY(-150px) scale(1.2); opacity: 0; }
-}
-
-@keyframes pdScan {
-    0% { transform: translateY(-100%); opacity: 0; }
-    20% { opacity: .5; }
-    80% { opacity: .35; }
-    100% { transform: translateY(100%); opacity: 0; }
-}
-
-@keyframes pdHelix {
-    0%,100% { transform: rotateY(0deg) rotateZ(0deg); }
-    50% { transform: rotateY(180deg) rotateZ(12deg); }
-}
-
-@keyframes pdHeartbeat {
-    0%,100% { transform: scale(1); }
-    15% { transform: scale(1.12); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.07); }
-}
-
-@keyframes pdParticleDrift {
-    0% { transform: translate(0,0); }
-    25% { transform: translate(18px,-24px); }
-    50% { transform: translate(-12px,-48px); }
-    75% { transform: translate(-24px,-20px); }
-    100% { transform: translate(0,0); }
-}
-
-@keyframes pdRingPulse {
-    0% { transform: scale(.75); opacity: .65; }
-    100% { transform: scale(1.5); opacity: 0; }
-}
-
-/* Floating scientific particles */
-.pd-drug-atmosphere::before {
-    content: "";
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    top: 35%;
-    left: 48%;
-    border: 1px solid rgba(135,104,220,.25);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 18px rgba(135,104,220,.035),
-        0 0 0 38px rgba(238,143,199,.035);
-    animation: pdOrbit 24s linear infinite;
-}
-
-.pd-drug-atmosphere::after {
-    content: "";
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    right: 25%;
-    top: 22%;
-    border: 1px dashed rgba(101,203,181,.5);
-    border-radius: 50%;
-    animation: pdOrbit 16s linear infinite reverse;
-}
-
-/* Additional floating bubbles */
-.pd-drug-atmosphere .pd-cell {
-    box-shadow:
-        0 0 20px rgba(101,203,181,.08),
-        inset 0 0 25px rgba(238,143,199,.12);
-}
-
-/* Animated molecular nodes */
-.pd-drug-atmosphere .pd-molecule {
-    animation: pdHeartbeat 3s ease-in-out infinite,
-               pdParticleDrift 10s ease-in-out infinite;
-}
-
-.pd-drug-atmosphere .pd-molecule.two {
-    animation-delay: 1.5s, 2s;
-}
-
-/* DNA movement */
-.pd-drug-atmosphere .pd-dna {
-    animation: pdHelix 8s ease-in-out infinite,
-               pdDnaMove 18s linear infinite;
-}
-
-/* Animated capsule highlights */
+/* Drug capsules with a visible two-part design. */
 .pd-drug-atmosphere .pd-capsule {
-    background-size: 200% 100%;
-    background-image: linear-gradient(
-        90deg,
-        #d9ccfa 0%,
-        #eee5ff 25%,
-        #f6d6e9 50%,
-        #fff0f7 75%,
-        #d9ccfa 100%
-    );
-    animation: pdCapsuleDrift 12s ease-in-out infinite,
-               pdHeartbeat 5s ease-in-out infinite;
+    width:76px !important;
+    height:29px !important;
+    border:2px solid #a98bd3 !important;
+    border-radius:30px !important;
+    background:linear-gradient(90deg,#c9b1f2 0 49%,#f5c6e1 50% 100%) !important;
+    box-shadow:0 5px 20px #a98bd344;
+    animation:pdCapsuleTravel 8s ease-in-out infinite !important;
+}
+.pd-drug-atmosphere .pd-capsule::after {
+    content:"";
+    position:absolute;
+    left:49%;
+    top:0;
+    height:100%;
+    border-left:2px solid #ffffffbb;
+}
+.pd-drug-atmosphere .pd-capsule.one {
+    top:17%;
+    left:3%;
+}
+.pd-drug-atmosphere .pd-capsule.two {
+    top:72%;
+    right:4%;
+    left:auto;
+    animation-delay:-4s !important;
 }
 
-/* Background scientific scan effect */
-.pd-drug-atmosphere {
-    background-image: repeating-linear-gradient(
+/* Cancer cells with nucleus and membrane detail. */
+.pd-drug-atmosphere .pd-cell {
+    width:100px !important;
+    height:100px !important;
+    border:3px solid #bd91d8 !important;
+    border-radius:46% 54% 58% 42% !important;
+    background:radial-gradient(circle at 48% 48%,
+        #b58bd7 0 13%,
+        #e8b9df 14% 27%,
+        #f6d8ed 28% 55%,
+        #d9c4f2 56% 100%) !important;
+    box-shadow:0 0 25px #d3a8e966,inset 0 0 18px #ffffffaa;
+    animation:pdCancerPulse 5s ease-in-out infinite !important;
+}
+.pd-drug-atmosphere .pd-cell::before {
+    content:"";
+    position:absolute;
+    inset:-9px;
+    border:2px dotted #b88ad5;
+    border-radius:48%;
+}
+.pd-drug-atmosphere .pd-cell::after {
+    content:"";
+    position:absolute;
+    width:11px;
+    height:11px;
+    left:18%;
+    top:23%;
+    border-radius:50%;
+    background:#ffffffcc;
+    box-shadow:48px 5px 0 #ffffff99,35px 62px 0 #ffffffaa;
+}
+.pd-drug-atmosphere .pd-cell.one {
+    top:36%;
+    right:3%;
+    left:auto;
+}
+.pd-drug-atmosphere .pd-cell.two {
+    bottom:8%;
+    left:7%;
+    top:auto;
+    animation-delay:-2.5s !important;
+}
+
+/* DNA ladder with moving strands. */
+.pd-drug-atmosphere .pd-dna {
+    width:42px !important;
+    height:150px !important;
+    top:48%;
+    right:13%;
+    left:auto;
+    border:0 !important;
+    border-radius:0 !important;
+    background:
+      repeating-linear-gradient(
         0deg,
-        transparent 0px,
-        transparent 79px,
-        rgba(135,104,220,.035) 80px
-    );
+        transparent 0 8px,
+        #a987d5 9px 12px,
+        transparent 13px 19px
+      ) !important;
+    opacity:.8 !important;
+    animation:pdDnaMotion 7s ease-in-out infinite !important;
+}
+.pd-drug-atmosphere .pd-dna::before,
+.pd-drug-atmosphere .pd-dna::after {
+    content:"";
+    position:absolute;
+    top:0;
+    width:12px;
+    height:100%;
+    border:3px solid transparent;
+    border-radius:50%;
+}
+.pd-drug-atmosphere .pd-dna::before {
+    left:0;
+    border-left-color:#9b7acb;
+}
+.pd-drug-atmosphere .pd-dna::after {
+    right:0;
+    border-right-color:#dc9ec9;
 }
 
-/* Animated hero and prediction panels */
-.pd-hero {
-    background-size: 200% 200%;
-    animation: pdBackgroundMove 12s ease infinite,
-               pathPageEnter .8s ease both;
+/* Molecular networks and pathway nodes. */
+.pd-drug-atmosphere .pd-molecule {
+    width:72px !important;
+    height:72px !important;
+    border:2px solid #9bcdbf !important;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 50% 0%,#b69add 0 7px,transparent 8px),
+      radial-gradient(circle at 100% 50%,#e6a9d0 0 7px,transparent 8px),
+      radial-gradient(circle at 50% 100%,#a3d8c7 0 7px,transparent 8px),
+      radial-gradient(circle at 0% 50%,#b69add 0 7px,transparent 8px);
+    animation:pdMolecularGlow 3s ease-in-out infinite !important;
+}
+.pd-drug-atmosphere .pd-molecule.one {
+    top:12%;
+    right:20%;
+    left:auto;
+}
+.pd-drug-atmosphere .pd-molecule.two {
+    bottom:18%;
+    left:27%;
+    top:auto;
+    animation-delay:-1.5s !important;
 }
 
-.pd-panel:hover,
-.pd-entity:hover,
-.pd-about:hover {
-    border-color: #d8c9f1;
+/* Glowing particles. */
+.pd-drug-atmosphere .pd-orb {
+    width:13px !important;
+    height:13px !important;
+    border-radius:50%;
+    background:#a98bd8 !important;
+    box-shadow:0 0 12px 5px #c9b2ee88 !important;
+    animation:pdParticleTravel 6s ease-in-out infinite !important;
+}
+.pd-drug-atmosphere .pd-orb.two {
+    animation-delay:-3s !important;
 }
 
-/* Prediction and research visualisations */
-[data-testid="stPlotlyChart"],
-[data-testid="stDataFrame"],
-[data-testid="stMetric"] {
-    transition: transform .35s ease, box-shadow .35s ease;
+/* Keep login card and dashboard panels opaque and readable. */
+.stApp [data-testid="stVerticalBlockBorderWrapper"],
+.stApp [data-testid="stMetric"],
+.stApp .pd-panel,
+.stApp .pd-entity,
+.stApp .pd-about {
+    background-color:#ffffff !important;
+    position:relative;
+    z-index:2;
 }
 
-[data-testid="stPlotlyChart"]:hover,
-[data-testid="stDataFrame"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 26px rgba(135,104,220,.10);
-}
-
-/* Subtle animated underline for section headings */
-.pd-head h2 {
-    position: relative;
-    display: inline-block;
-}
-
-.pd-head h2::after {
-    content: "";
-    display: block;
-    width: 45%;
-    height: 3px;
-    margin-top: 7px;
-    border-radius: 5px;
-    background: linear-gradient(90deg,#8768dc,#ee8fc7,#65cbb5);
-    background-size: 200% 100%;
-    animation: pdShimmer 4s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .pd-drug-atmosphere *,
-    .pd-drug-atmosphere::before,
-    .pd-drug-atmosphere::after {
-        animation: none !important;
+/* Avoid visual clutter on narrow screens. */
+@media(max-width:700px) {
+    .pd-drug-atmosphere .pd-cell,
+    .pd-drug-atmosphere .pd-molecule {
+        transform:scale(.7);
     }
 }
-
-
-/* ===== PATHDSP DRUG DISCOVERY & CANCER PATHWAY VISUAL EFFECTS ===== */
-
-@keyframes pdPathwayFlow {
-    from { stroke-dashoffset: 1000; }
-    to { stroke-dashoffset: 0; }
-}
-
-@keyframes pdSignalPulse {
-    0%,100% { opacity:.35; transform:scale(.85); }
-    50% { opacity:1; transform:scale(1.2); }
-}
-
-@keyframes pdDrugTravel {
-    0% { transform:translateX(-35px); opacity:0; }
-    15% { opacity:1; }
-    85% { opacity:1; }
-    100% { transform:translateX(35px); opacity:0; }
-}
-
-@keyframes pdCancerCell {
-    0%,100% { transform:scale(1); filter:brightness(1); }
-    50% { transform:scale(1.12); filter:brightness(1.12); }
-}
-
-@keyframes pdMoleculeRotate {
-    from { transform:rotate(0deg); }
-    to { transform:rotate(360deg); }
-}
-
-@keyframes pdGeneGlow {
-    0%,100% { box-shadow:0 0 5px rgba(135,104,220,.15); }
-    50% { box-shadow:0 0 22px rgba(135,104,220,.4); }
-}
-
-@keyframes pdPathwayDash {
-    to { stroke-dashoffset:-100; }
-}
-
-/* Floating pathway network */
-.pd-drug-atmosphere .pd-pathway-network {
-    position:absolute;
-    width:250px;
-    height:190px;
-    top:30%;
-    left:35%;
-    opacity:.23;
-    animation:pdParticleDrift 12s ease-in-out infinite;
-}
-
-.pd-pathway-network svg {
-    width:100%;
-    height:100%;
-    overflow:visible;
-}
-
-.pd-pathway-network line {
-    stroke:#8768dc;
-    stroke-width:1.8;
-    stroke-dasharray:7 7;
-    animation:pdPathwayDash 5s linear infinite;
-}
-
-.pd-pathway-network circle {
-    fill:#ee8fc7;
-    animation:pdSignalPulse 3s ease-in-out infinite;
-    transform-box:fill-box;
-    transform-origin:center;
-}
-
-.pd-pathway-network circle:nth-of-type(2n) {
-    fill:#65cbb5;
-    animation-delay:1s;
-}
-
-/* Drug molecule */
-.pd-drug-atmosphere .pd-drug-molecule {
-    position:absolute;
-    top:48%;
-    right:17%;
-    width:65px;
-    height:65px;
-    border:2px solid rgba(135,104,220,.45);
-    border-radius:50%;
-    animation:pdMoleculeRotate 16s linear infinite;
-}
-
-.pd-drug-molecule::before,
-.pd-drug-molecule::after {
-    content:"";
-    position:absolute;
-    width:18px;
-    height:18px;
-    border-radius:50%;
-    background:#ee8fc7;
-    box-shadow:0 0 15px rgba(238,143,199,.5);
-}
-
-.pd-drug-molecule::before {
-    top:-8px;
-    left:22px;
-}
-
-.pd-drug-molecule::after {
-    bottom:-8px;
-    right:0;
-    background:#65cbb5;
-}
-
-/* Cancer cell */
-.pd-drug-atmosphere .pd-cancer-cell {
-    position:absolute;
-    width:88px;
-    height:88px;
-    left:12%;
-    top:52%;
-    border:2px solid rgba(238,143,199,.55);
-    border-radius:45% 55% 48% 52%;
-    background:radial-gradient(circle,#ee8fc755 0 15%,#e7dafa55 16% 45%,transparent 70%);
-    animation:pdCancerCell 5s ease-in-out infinite;
-}
-
-.pd-cancer-cell::before {
-    content:"";
-    position:absolute;
-    width:27px;
-    height:27px;
-    background:#b99bdf;
-    border-radius:50%;
-    top:29px;
-    left:29px;
-    box-shadow:0 0 18px #b99bdf;
-}
-
-/* Gene expression signals */
-.pd-drug-atmosphere .pd-gene {
-    position:absolute;
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:#65cbb5;
-    animation:pdSignalPulse 2.5s ease-in-out infinite;
-    box-shadow:0 0 15px rgba(101,203,181,.6);
-}
-
-.pd-gene.one { top:23%; left:25%; }
-.pd-gene.two { top:70%; right:27%; animation-delay:1s; }
-.pd-gene.three { top:18%; right:38%; animation-delay:2s; }
-
-/* Drug-to-pathway signal */
-.pd-drug-atmosphere .pd-signal {
-    position:absolute;
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:#8768dc;
-    top:44%;
-    left:45%;
-    box-shadow:0 0 15px #8768dc;
-    animation:pdDrugTravel 5s ease-in-out infinite;
-}
-
-/* Pathway and research cards */
-.pd-panel,
-.pd-entity {
-    position:relative;
-    overflow:hidden;
-}
-
-.pd-panel:hover,
-.pd-entity:hover {
-    animation:pdGeneGlow 2s ease-in-out infinite;
-}
-
-/* Research headings */
-.pd-head h2::after {
-    background:linear-gradient(90deg,#8768dc,#ee8fc7,#65cbb5,#77a9ed);
-    background-size:300% 100%;
-    animation:pdShimmer 5s linear infinite;
-}
-
-/* Respect motion accessibility */
 @media(prefers-reduced-motion:reduce) {
-    .pd-pathway-network,
-    .pd-drug-molecule,
-    .pd-cancer-cell,
-    .pd-gene,
-    .pd-signal {
+    .pd-drug-atmosphere *,
+    .pd-drug-atmosphere *::before,
+    .pd-drug-atmosphere *::after {
         animation:none !important;
     }
 }
@@ -1046,136 +789,184 @@ def predict_value(drug, cell, resources):
     return predicted, actual
 
 
+
 def login_screen():
-    left, right = st.columns([.95, 1.05], gap="large")
+    st.markdown('<div class="pd-login-screen"></div>', unsafe_allow_html=True)
+
+    left, right = st.columns([1.08, 0.92], gap="large")
 
     with left:
-        st.markdown('<div class="pd-panel">', unsafe_allow_html=True)
-        st.markdown("## 🧬 PathDSP")
-        st.markdown(
-            '<span class="pd-eyebrow">RESEARCH WORKSPACE ACCESS</span>',
-            unsafe_allow_html=True
-        )
+        illustration = """
+        <div class="pd-login-visual">
+        <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="tumor" cx="45%" cy="40%">
+              <stop offset="0%" stop-color="#f9b9df"/>
+              <stop offset="65%" stop-color="#c59ce9"/>
+              <stop offset="100%" stop-color="#9879cf"/>
+            </radialGradient>
+            <linearGradient id="dna" x1="0" x2="1">
+              <stop stop-color="#9877dc"/>
+              <stop offset="1" stop-color="#65cbb5"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4"/>
+            </filter>
+          </defs>
 
-        login_tab, register_tab = st.tabs(["Sign in", "Create account"])
+          <!-- Pathway connections -->
+          <g fill="none" stroke="#9d80d6" stroke-width="2" opacity=".7">
+            <path d="M250 170 L115 70 L45 125"/>
+            <path d="M250 170 L380 70 L450 125"/>
+            <path d="M250 170 L120 270 L50 235"/>
+            <path d="M250 170 L380 270 L455 235"/>
+          </g>
+          <g class="path-node">
+            <circle cx="115" cy="70" r="10" fill="#ee8fc7"/>
+            <circle cx="380" cy="70" r="10" fill="#65cbb5"/>
+            <circle cx="120" cy="270" r="10" fill="#77a9ed"/>
+            <circle cx="380" cy="270" r="10" fill="#b18cde"/>
+          </g>
 
-        with login_tab:
-            with st.form("login_form"):
-                email = st.text_input(
-                    "Email address",
-                    placeholder="you@example.com"
-                )
-                password = st.text_input(
-                    "Password",
-                    type="password"
-                )
-                remember_me = st.checkbox(
-                    "Remember me on this device"
-                )
-                submit = st.form_submit_button(
-                    "Sign in to PathDSP",
-                    use_container_width=True
-                )
+          <!-- Central cancer cell -->
+          <g class="cell-core">
+            <circle cx="250" cy="170" r="83" fill="#d7b4ef" opacity=".3" filter="url(#glow)"/>
+            <path d="M250 88 C290 78 329 116 330 160 C347 201 305 248 266 250 C218 267 172 229 170 187 C155 143 195 99 250 88Z"
+                  fill="url(#tumor)" stroke="#fff" stroke-width="3"/>
+            <circle cx="250" cy="170" r="31" fill="#9875c9" opacity=".8"/>
+            <circle cx="239" cy="158" r="9" fill="#f8d5ed"/>
+            <circle cx="270" cy="185" r="7" fill="#e5c8fa"/>
+            <g fill="#e8b5e4">
+              <circle cx="190" cy="130" r="9"/>
+              <circle cx="310" cy="120" r="8"/>
+              <circle cx="316" cy="205" r="10"/>
+              <circle cx="205" cy="220" r="8"/>
+              <circle cx="250" cy="82" r="8"/>
+            </g>
+          </g>
 
-            
-                
-            if submit:
-                try:
-                    user = authenticate_user(email.strip(), password)
+          <!-- DNA helix -->
+          <g class="dna-art" fill="none" stroke="url(#dna)" stroke-width="4" stroke-linecap="round">
+            <path d="M42 20 C110 65 42 110 110 155 C178 200 110 245 178 290"/>
+            <path d="M110 20 C42 65 110 110 42 155 C-26 200 42 245 -26 290"/>
+            <path d="M58 39 L94 39 M49 76 L103 76 M49 113 L103 113 M58 150 L94 150"/>
+          </g>
 
-                    if user:
-                        st.session_state.user = user
-                        st.session_state.remember_me = remember_me
+          <!-- Drug capsules -->
+          <g transform="translate(370 155) rotate(-32)">
+            <rect x="0" y="0" width="76" height="28" rx="14" fill="#fff" stroke="#b38cdb" stroke-width="2"/>
+            <path d="M38 1 V27" stroke="#b38cdb" stroke-width="2"/>
+            <path d="M38 1 H62 A14 14 0 0 1 62 27 H38Z" fill="#ee9bc9"/>
+          </g>
+          <g transform="translate(65 205) rotate(25)">
+            <rect x="0" y="0" width="64" height="25" rx="13" fill="#fff" stroke="#a88bd8" stroke-width="2"/>
+            <path d="M32 1 V24" stroke="#a88bd8" stroke-width="2"/>
+            <path d="M32 1 H51 A12 12 0 0 1 51 24 H32Z" fill="#65cbb5"/>
+          </g>
 
-                        if remember_me:
-                            token = issue_token(user, remember=True)
+          <!-- Molecular structure -->
+          <g stroke="#8e79c5" stroke-width="2" fill="#f7d8ec">
+            <path d="M400 35 L430 55 L460 35 L460 75 L430 95"/>
+            <circle cx="400" cy="35" r="7"/>
+            <circle cx="430" cy="55" r="7"/>
+            <circle cx="460" cy="35" r="7"/>
+            <circle cx="460" cy="75" r="7"/>
+            <circle cx="430" cy="95" r="7"/>
+          </g>
+        </svg>
+        <div style="text-align:center">
+          <span class="pd-eyebrow">CANCER PHARMACOGENOMICS</span>
+          <h2>Understand the pathways behind drug response.</h2>
+          <p>Explore cancer biology, drug sensitivity and explainable AI in one research workspace.</p>
+          <span class="science-tag">DRUG DISCOVERY</span>
+          <span class="science-tag">CANCER PATHWAYS</span>
+          <span class="science-tag">AI RESEARCH</span>
+        </div>
+        </div>
+        """
+        st.markdown(illustration, unsafe_allow_html=True)
 
-                            cookie_manager.set(
-                                "pathdsp_token",
-                                token,
-                                expires_at=datetime.now() + timedelta(days=30)
-                            )
-                        else:
-                            cookie_manager.delete("pathdsp_token")
+    with right:
+        with st.container(border=True):
+            st.markdown("## 🧬 PathDSP")
+            st.markdown(
+                '<span class="pd-eyebrow">RESEARCH WORKSPACE ACCESS</span>',
+                unsafe_allow_html=True
+            )
+            st.write("Welcome back. Sign in to continue your research.")
 
-                        st.success("Login successful!")
-                        st.rerun()
+            login_tab, register_tab = st.tabs(["Sign in", "Create account"])
 
-                    else:
-                        st.error("Incorrect email or password.")
-
-                except Exception as e:
-                    st.error(str(e))
-
-
-        with register_tab:
-            with st.form("register_form"):
-                name = st.text_input("Full name")
-                new_email = st.text_input("Email address")
-                pw = st.text_input(
-                    "Password (minimum 10 characters)",
-                    type="password"
-                )
-                confirm = st.text_input(
-                    "Confirm password",
-                    type="password"
-                )
-
-                create = st.form_submit_button(
-                    "Create account",
-                    use_container_width=True
-                )
-
-            if create:
-                if len(name.strip()) < 2:
-                    st.error("Please enter your full name.")
-
-                elif len(pw) < 10:
-                    st.error(
-                        "For a new account, password must contain "
-                        "at least 10 characters."
+            with login_tab:
+                with st.form("login_form"):
+                    email = st.text_input(
+                        "Email address",
+                        placeholder="you@example.com"
+                    )
+                    password = st.text_input("Password", type="password")
+                    remember_me = st.checkbox("Remember me on this device")
+                    submit = st.form_submit_button(
+                        "Sign in to PathDSP",
+                        use_container_width=True
                     )
 
-                elif pw != confirm:
-                    st.error("Passwords do not match.")
-
-                else:
+                if submit:
                     try:
-                        create_user(
-                            name.strip(),
-                            new_email.strip(),
-                            pw
-                        )
-                        st.success(
-                            "Account created. Please sign in."
-                        )
+                        user = authenticate_user(email.strip(), password)
 
+                        if user:
+                            st.session_state.user = user
+                            st.session_state.remember_me = remember_me
+
+                            if remember_me:
+                                token = issue_token(user, remember=True)
+                                cookie_manager.set(
+                                    "pathdsp_token",
+                                    token,
+                                    expires_at=datetime.now() + timedelta(days=30)
+                                )
+                            else:
+                                cookie_manager.delete("pathdsp_token")
+
+                            st.success("Login successful!")
+                            st.rerun()
+                        else:
+                            st.error("Incorrect email or password.")
                     except Exception as e:
                         st.error(str(e))
 
-        st.markdown(
-            '<p class="pd-note">'
-            '🛡 Secure account access · Research use only'
-            '</p>',
-            unsafe_allow_html=True
-        )
+            with register_tab:
+                with st.form("register_form"):
+                    name = st.text_input("Full name")
+                    new_email = st.text_input("Email address")
+                    pw = st.text_input(
+                        "Password (minimum 10 characters)",
+                        type="password"
+                    )
+                    confirm = st.text_input("Confirm password", type="password")
+                    create = st.form_submit_button(
+                        "Create account",
+                        use_container_width=True
+                    )
 
-    with right:
-        st.markdown(
-            '<div class="pd-art">'
-            '<span class="pd-eyebrow">CANCER PHARMACOGENOMICS</span>'
-            '<h2>Understand the<br>pathways behind<br>drug response.</h2>'
-            '<p>Explore multi-omics data, deep learning predictions '
-            'and explainable AI in one research workspace.</p>'
-            '<div class="pd-tags">'
-            '<span>CHEM</span><span>DG-Net</span><span>EXP</span>'
-            '<span>MUT-Net</span><span>CNV-Net</span>'
-            '</div>'
-            '<small>⚗ PathDSP · Research prototype</small>'
-            '</div>',
-            unsafe_allow_html=True
-        )
+                if create:
+                    if len(name.strip()) < 2:
+                        st.error("Please enter your full name.")
+                    elif len(pw) < 10:
+                        st.error("For a new account, password must contain at least 10 characters.")
+                    elif pw != confirm:
+                        st.error("Passwords do not match.")
+                    else:
+                        try:
+                            create_user(name.strip(), new_email.strip(), pw)
+                            st.success("Account created. Please sign in.")
+                        except Exception as e:
+                            st.error(str(e))
 
+            st.markdown(
+                '<p class="pd-note">🛡 Secure account access · Research use only</p>',
+                unsafe_allow_html=True
+            )
 
 
 if "user" not in st.session_state:
