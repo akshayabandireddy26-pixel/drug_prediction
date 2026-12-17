@@ -42,6 +42,7 @@ from backend.app.auth import (
     verify_token
 )
 st.set_page_config(page_title="PathDSP | Drug Sensitivity", page_icon="🧬", layout="wide")
+st.markdown('<div class="pd-drug-atmosphere" aria-hidden="true">\n<div class="pd-pathway-network">\n<svg viewBox="0 0 250 190" aria-hidden="true">\n<line x1="25" y1="35" x2="110" y2="80"/>\n<line x1="110" y1="80" x2="205" y2="35"/>\n<line x1="110" y1="80" x2="70" y2="165"/>\n<line x1="110" y1="80" x2="205" y2="145"/>\n<line x1="205" y1="35" x2="205" y2="145"/>\n<circle cx="25" cy="35" r="8"/>\n<circle cx="110" cy="80" r="11"/>\n<circle cx="205" cy="35" r="8"/>\n<circle cx="70" cy="165" r="8"/>\n<circle cx="205" cy="145" r="9"/>\n</svg>\n</div>\n<div class="pd-drug-molecule"></div>\n<div class="pd-cancer-cell"></div>\n<div class="pd-gene one"></div>\n<div class="pd-gene two"></div>\n<div class="pd-gene three"></div>\n<div class="pd-signal"></div>\n</div>', unsafe_allow_html=True)
 cookie_manager = stx.CookieManager(key="pathdsp_cookie_manager")
 st.markdown('''
 <style>
@@ -110,7 +111,893 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
 .pd-footer{text-align:center;color:#aaa3b1;font-size:10px;padding:28px 0 10px}
 .pd-art{padding:30px;border-radius:22px;background:linear-gradient(145deg,#eee7ff,#f9e8f4 48%,#e4f8f3);min-height:400px;display:flex;flex-direction:column;justify-content:center}
 .pd-art h2{font-size:38px;line-height:1.12;color:#3a3268}
+
+/* ===== PathDSP Pastel Motion Effects ===== */
+
+@keyframes pdFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pdFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pdGlow {
+    0%, 100% { box-shadow: 0 4px 18px rgba(135,104,220,.07); }
+    50% { box-shadow: 0 8px 28px rgba(135,104,220,.16); }
+}
+
+.pd-hero {
+    animation: pdFadeUp .8s ease both;
+    position: relative;
+    overflow: hidden;
+}
+
+.pd-hero::after {
+    content: "✧  ·  ✦  ·  ✧";
+    position: absolute;
+    right: 5%;
+    top: 20%;
+    color: #a58bd4;
+    font-size: 27px;
+    letter-spacing: 12px;
+    opacity: .55;
+    animation: pdFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.pd-panel, .pd-entity, .pd-about {
+    animation: pdFadeUp .65s ease both;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.pd-panel:hover, .pd-entity:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(110,85,155,.10);
+}
+
+div[data-testid="stMetric"] {
+    animation: pdFadeUp .7s ease both, pdGlow 4s ease-in-out infinite;
+    transition: transform .3s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-5px);
+}
+
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    transition: transform .25s ease, box-shadow .25s ease,
+                background .25s ease !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover,
+.stDownloadButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 17px rgba(128,104,189,.22);
+}
+
+.pd-art {
+    animation: pdFadeUp .9s ease both;
+}
+
+.pd-art h2 {
+    animation: pdFloat 5s ease-in-out infinite;
+}
+
+.pd-eyebrow {
+    animation: pdFadeUp .7s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ===== PathDSP GLOBAL ANIMATION SYSTEM ===== */
+
+@keyframes pathPageEnter {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pathFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pathFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes pathPulse {
+    0%, 100% { box-shadow: 0 4px 18px rgba(135,104,220,.08); }
+    50% { box-shadow: 0 10px 30px rgba(135,104,220,.20); }
+}
+
+@keyframes pathShine {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes pathPop {
+    0% { opacity: 0; transform: scale(.94); }
+    70% { transform: scale(1.015); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pathSlideRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Every page */
+.stApp {
+    animation: pathFadeIn .6s ease both;
+}
+
+.main .block-container {
+    animation: pathPageEnter .75s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* Content sections and columns */
+[data-testid="stVerticalBlock"] > div {
+    animation: pathFadeIn .65s ease both;
+}
+
+[data-testid="stHorizontalBlock"] {
+    animation: pathPageEnter .7s ease both;
+}
+
+/* Sidebar and navigation */
+[data-testid="stSidebar"] {
+    animation: pathSlideRight .7s ease both;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    transition: all .3s ease !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] > button:hover {
+    transform: translateX(6px) !important;
+}
+
+/* Login page and forms */
+[data-testid="stForm"],
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stDialog"] {
+    animation: pathPop .8s cubic-bezier(.2,.7,.2,1) both;
+    transition: box-shadow .3s ease, transform .3s ease;
+}
+
+[data-testid="stForm"]:hover,
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    box-shadow: 0 12px 32px rgba(135,104,220,.12);
+}
+
+/* Inputs */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stSelectbox [data-baseweb="select"] > div {
+    transition: border-color .3s ease, box-shadow .3s ease,
+                transform .3s ease !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus {
+    box-shadow: 0 0 0 4px rgba(135,104,220,.13) !important;
+    border-color: #a58bd4 !important;
+}
+
+/* All buttons */
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button,
+[data-testid="stPopover"] button {
+    transition: all .3s cubic-bezier(.2,.7,.2,1) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover,
+.stDownloadButton > button:hover {
+    transform: translateY(-3px) scale(1.015) !important;
+    box-shadow: 0 8px 22px rgba(128,104,189,.25) !important;
+}
+
+/* Metrics */
+div[data-testid="stMetric"] {
+    animation: pathPop .8s ease both, pathPulse 4s ease-in-out infinite;
+    transition: transform .3s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* Custom PathDSP cards */
+.pd-hero,
+.pd-panel,
+.pd-entity,
+.pd-about,
+.pd-art {
+    animation: pathPageEnter .8s ease both;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.pd-panel:hover,
+.pd-entity:hover,
+.pd-about:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(135,104,220,.13);
+}
+
+.pd-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.pd-hero::after {
+    content: "✧  ·  ✦  ·  ✧  ·  ✦";
+    position: absolute;
+    right: 5%;
+    top: 18%;
+    font-size: 25px;
+    letter-spacing: 9px;
+    color: #a58bd4;
+    opacity: .65;
+    pointer-events: none;
+    animation: pathFloat 4s ease-in-out infinite;
+}
+
+/* Result sections */
+[data-testid="stAlert"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stPlotlyChart"],
+[data-testid="stImage"] {
+    animation: pathPop .8s ease both;
+}
+
+/* Headings */
+h1, h2, h3 {
+    animation: pathSlideRight .65s ease both;
+}
+
+/* Tabs */
+button[data-baseweb="tab"] {
+    transition: all .3s ease !important;
+}
+
+button[data-baseweb="tab"]:hover {
+    transform: translateY(-2px);
+}
+
+/* Expander */
+[data-testid="stExpander"] {
+    transition: box-shadow .3s ease;
+}
+
+[data-testid="stExpander"]:hover {
+    box-shadow: 0 6px 20px rgba(135,104,220,.10);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ===== VISIBLE ANIMATED PASTEL BACKGROUND ===== */
+
+@keyframes pdBackgroundMove {
+    0%   { background-position: 0% 0%, 100% 100%, 50% 50%; }
+    50%  { background-position: 100% 50%, 0% 20%, 80% 80%; }
+    100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+}
+
+@keyframes pdOrbOne {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(65px, 45px) scale(1.18); }
+}
+
+@keyframes pdOrbTwo {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-55px, -40px) scale(1.2); }
+}
+
+.stApp {
+    background-color: #f8f7fb !important;
+    background-image:
+        radial-gradient(ellipse at 12% 18%, rgba(190, 166, 245, .30), transparent 38%),
+        radial-gradient(ellipse at 88% 75%, rgba(245, 177, 215, .27), transparent 40%),
+        radial-gradient(ellipse at 55% 45%, rgba(145, 224, 204, .20), transparent 42%) !important;
+    background-size: 160% 160%, 170% 170%, 150% 150% !important;
+    animation: pdBackgroundMove 16s ease-in-out infinite !important;
+    background-attachment: fixed !important;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: transparent !important;
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Soft moving pastel light effects */
+[data-testid="stAppViewContainer"]::before,
+[data-testid="stAppViewContainer"]::after {
+    content: "";
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: .32;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-testid="stAppViewContainer"]::before {
+    background: #c7b3f3;
+    top: 12%;
+    left: 8%;
+    animation: pdOrbOne 12s ease-in-out infinite;
+}
+
+[data-testid="stAppViewContainer"]::after {
+    background: #f3b8d9;
+    right: 8%;
+    bottom: 8%;
+    animation: pdOrbTwo 15s ease-in-out infinite;
+}
+
+/* Keep dashboard content above background effects */
+[data-testid="stMain"],
+[data-testid="stSidebar"] {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stApp,
+    [data-testid="stAppViewContainer"]::before,
+    [data-testid="stAppViewContainer"]::after {
+        animation: none !important;
+    }
+}
+
+
+/* ===== PathDSP DRUG-THEME ANIMATIONS ===== */
+
+@keyframes pdDrugFloat {
+    0%,100% { transform: translateY(0) rotate(-12deg); }
+    50% { transform: translateY(-35px) rotate(12deg); }
+}
+
+@keyframes pdCellFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(25px,-35px) scale(1.12); }
+}
+
+@keyframes pdMoleculePulse {
+    0%,100% { opacity:.35; transform:scale(.85); }
+    50% { opacity:.9; transform:scale(1.15); }
+}
+
+@keyframes pdDnaMove {
+    from { transform:translateY(-50%) rotate(0deg); }
+    to { transform:translateY(-50%) rotate(360deg); }
+}
+
+@keyframes pdCapsuleDrift {
+    0% { transform:translate(0,0) rotate(-35deg); }
+    50% { transform:translate(35px,-45px) rotate(15deg); }
+    100% { transform:translate(0,0) rotate(-35deg); }
+}
+
+.pd-drug-atmosphere {
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.pd-drug-atmosphere .pd-capsule {
+    position:absolute;
+    width:72px;
+    height:30px;
+    border:2px solid rgba(135,104,220,.35);
+    border-radius:30px;
+    background:linear-gradient(90deg,#d9ccfa 50%,#f6d6e9 50%);
+    box-shadow:0 5px 22px rgba(135,104,220,.12);
+}
+
+.pd-capsule.one {
+    top:20%;
+    left:5%;
+    animation:pdDrugFloat 9s ease-in-out infinite;
+}
+
+.pd-capsule.two {
+    right:8%;
+    top:58%;
+    transform:rotate(35deg);
+    animation:pdCapsuleDrift 13s ease-in-out infinite;
+}
+
+.pd-drug-atmosphere .pd-cell {
+    position:absolute;
+    width:100px;
+    height:100px;
+    border:2px solid rgba(101,203,181,.35);
+    border-radius:48% 52% 60% 40%;
+    background:radial-gradient(circle,rgba(238,143,199,.16) 0 18%,rgba(101,203,181,.08) 19% 100%);
+}
+
+.pd-cell.one {
+    top:65%;
+    left:20%;
+    animation:pdCellFloat 12s ease-in-out infinite;
+}
+
+.pd-cell.two {
+    top:12%;
+    right:20%;
+    width:65px;
+    height:65px;
+    animation:pdCellFloat 10s ease-in-out infinite reverse;
+}
+
+.pd-drug-atmosphere .pd-molecule {
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#a58bd4;
+    box-shadow:0 0 0 7px rgba(165,139,212,.10),
+               25px 20px 0 -2px #ee8fc7,
+               50px 0 0 -2px #65cbb5,
+               25px -20px 0 -2px #77a9ed;
+    animation:pdMoleculePulse 4s ease-in-out infinite;
+}
+
+.pd-molecule.one { top:35%; right:12%; }
+.pd-molecule.two { bottom:18%; left:8%; animation-delay:2s; }
+
+.pd-drug-atmosphere .pd-dna {
+    position:absolute;
+    width:45px;
+    height:190px;
+    right:4%;
+    top:32%;
+    opacity:.23;
+    background:repeating-linear-gradient(
+        to bottom,
+        transparent 0 10px,
+        #8768dc 11px 13px,
+        transparent 14px 22px
+    );
+    border-left:3px solid #ee8fc7;
+    border-right:3px solid #65cbb5;
+    border-radius:50%;
+    animation:pdDnaMove 18s linear infinite;
+}
+
+.pd-drug-atmosphere .pd-orb {
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#ee8fc7;
+    box-shadow:0 0 18px 5px rgba(238,143,199,.22);
+    animation:pdCellFloat 8s ease-in-out infinite;
+}
+
+.pd-orb.one { top:42%; left:42%; }
+.pd-orb.two { bottom:28%; right:35%; animation-delay:2s; }
+
+[data-testid="stMain"],
+[data-testid="stSidebar"],
+[data-testid="stHeader"] {
+    position:relative;
+    z-index:1;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .pd-drug-atmosphere *,
+    .pd-drug-atmosphere {
+        animation:none !important;
+    }
+}
+
+
+/* ===== PATHDSP ADVANCED SCIENTIFIC ANIMATIONS ===== */
+
+@keyframes pdOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pdBubbleRise {
+    0% { transform: translateY(40px) scale(.7); opacity: 0; }
+    20% { opacity: .65; }
+    80% { opacity: .45; }
+    100% { transform: translateY(-150px) scale(1.2); opacity: 0; }
+}
+
+@keyframes pdScan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    20% { opacity: .5; }
+    80% { opacity: .35; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes pdHelix {
+    0%,100% { transform: rotateY(0deg) rotateZ(0deg); }
+    50% { transform: rotateY(180deg) rotateZ(12deg); }
+}
+
+@keyframes pdHeartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.12); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.07); }
+}
+
+@keyframes pdParticleDrift {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(18px,-24px); }
+    50% { transform: translate(-12px,-48px); }
+    75% { transform: translate(-24px,-20px); }
+    100% { transform: translate(0,0); }
+}
+
+@keyframes pdRingPulse {
+    0% { transform: scale(.75); opacity: .65; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Floating scientific particles */
+.pd-drug-atmosphere::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    top: 35%;
+    left: 48%;
+    border: 1px solid rgba(135,104,220,.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 18px rgba(135,104,220,.035),
+        0 0 0 38px rgba(238,143,199,.035);
+    animation: pdOrbit 24s linear infinite;
+}
+
+.pd-drug-atmosphere::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: 25%;
+    top: 22%;
+    border: 1px dashed rgba(101,203,181,.5);
+    border-radius: 50%;
+    animation: pdOrbit 16s linear infinite reverse;
+}
+
+/* Additional floating bubbles */
+.pd-drug-atmosphere .pd-cell {
+    box-shadow:
+        0 0 20px rgba(101,203,181,.08),
+        inset 0 0 25px rgba(238,143,199,.12);
+}
+
+/* Animated molecular nodes */
+.pd-drug-atmosphere .pd-molecule {
+    animation: pdHeartbeat 3s ease-in-out infinite,
+               pdParticleDrift 10s ease-in-out infinite;
+}
+
+.pd-drug-atmosphere .pd-molecule.two {
+    animation-delay: 1.5s, 2s;
+}
+
+/* DNA movement */
+.pd-drug-atmosphere .pd-dna {
+    animation: pdHelix 8s ease-in-out infinite,
+               pdDnaMove 18s linear infinite;
+}
+
+/* Animated capsule highlights */
+.pd-drug-atmosphere .pd-capsule {
+    background-size: 200% 100%;
+    background-image: linear-gradient(
+        90deg,
+        #d9ccfa 0%,
+        #eee5ff 25%,
+        #f6d6e9 50%,
+        #fff0f7 75%,
+        #d9ccfa 100%
+    );
+    animation: pdCapsuleDrift 12s ease-in-out infinite,
+               pdHeartbeat 5s ease-in-out infinite;
+}
+
+/* Background scientific scan effect */
+.pd-drug-atmosphere {
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 79px,
+        rgba(135,104,220,.035) 80px
+    );
+}
+
+/* Animated hero and prediction panels */
+.pd-hero {
+    background-size: 200% 200%;
+    animation: pdBackgroundMove 12s ease infinite,
+               pathPageEnter .8s ease both;
+}
+
+.pd-panel:hover,
+.pd-entity:hover,
+.pd-about:hover {
+    border-color: #d8c9f1;
+}
+
+/* Prediction and research visualisations */
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"],
+[data-testid="stMetric"] {
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+[data-testid="stPlotlyChart"]:hover,
+[data-testid="stDataFrame"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(135,104,220,.10);
+}
+
+/* Subtle animated underline for section headings */
+.pd-head h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.pd-head h2::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 3px;
+    margin-top: 7px;
+    border-radius: 5px;
+    background: linear-gradient(90deg,#8768dc,#ee8fc7,#65cbb5);
+    background-size: 200% 100%;
+    animation: pdShimmer 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pd-drug-atmosphere *,
+    .pd-drug-atmosphere::before,
+    .pd-drug-atmosphere::after {
+        animation: none !important;
+    }
+}
+
+
+/* ===== PATHDSP DRUG DISCOVERY & CANCER PATHWAY VISUAL EFFECTS ===== */
+
+@keyframes pdPathwayFlow {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes pdSignalPulse {
+    0%,100% { opacity:.35; transform:scale(.85); }
+    50% { opacity:1; transform:scale(1.2); }
+}
+
+@keyframes pdDrugTravel {
+    0% { transform:translateX(-35px); opacity:0; }
+    15% { opacity:1; }
+    85% { opacity:1; }
+    100% { transform:translateX(35px); opacity:0; }
+}
+
+@keyframes pdCancerCell {
+    0%,100% { transform:scale(1); filter:brightness(1); }
+    50% { transform:scale(1.12); filter:brightness(1.12); }
+}
+
+@keyframes pdMoleculeRotate {
+    from { transform:rotate(0deg); }
+    to { transform:rotate(360deg); }
+}
+
+@keyframes pdGeneGlow {
+    0%,100% { box-shadow:0 0 5px rgba(135,104,220,.15); }
+    50% { box-shadow:0 0 22px rgba(135,104,220,.4); }
+}
+
+@keyframes pdPathwayDash {
+    to { stroke-dashoffset:-100; }
+}
+
+/* Floating pathway network */
+.pd-drug-atmosphere .pd-pathway-network {
+    position:absolute;
+    width:250px;
+    height:190px;
+    top:30%;
+    left:35%;
+    opacity:.23;
+    animation:pdParticleDrift 12s ease-in-out infinite;
+}
+
+.pd-pathway-network svg {
+    width:100%;
+    height:100%;
+    overflow:visible;
+}
+
+.pd-pathway-network line {
+    stroke:#8768dc;
+    stroke-width:1.8;
+    stroke-dasharray:7 7;
+    animation:pdPathwayDash 5s linear infinite;
+}
+
+.pd-pathway-network circle {
+    fill:#ee8fc7;
+    animation:pdSignalPulse 3s ease-in-out infinite;
+    transform-box:fill-box;
+    transform-origin:center;
+}
+
+.pd-pathway-network circle:nth-of-type(2n) {
+    fill:#65cbb5;
+    animation-delay:1s;
+}
+
+/* Drug molecule */
+.pd-drug-atmosphere .pd-drug-molecule {
+    position:absolute;
+    top:48%;
+    right:17%;
+    width:65px;
+    height:65px;
+    border:2px solid rgba(135,104,220,.45);
+    border-radius:50%;
+    animation:pdMoleculeRotate 16s linear infinite;
+}
+
+.pd-drug-molecule::before,
+.pd-drug-molecule::after {
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#ee8fc7;
+    box-shadow:0 0 15px rgba(238,143,199,.5);
+}
+
+.pd-drug-molecule::before {
+    top:-8px;
+    left:22px;
+}
+
+.pd-drug-molecule::after {
+    bottom:-8px;
+    right:0;
+    background:#65cbb5;
+}
+
+/* Cancer cell */
+.pd-drug-atmosphere .pd-cancer-cell {
+    position:absolute;
+    width:88px;
+    height:88px;
+    left:12%;
+    top:52%;
+    border:2px solid rgba(238,143,199,.55);
+    border-radius:45% 55% 48% 52%;
+    background:radial-gradient(circle,#ee8fc755 0 15%,#e7dafa55 16% 45%,transparent 70%);
+    animation:pdCancerCell 5s ease-in-out infinite;
+}
+
+.pd-cancer-cell::before {
+    content:"";
+    position:absolute;
+    width:27px;
+    height:27px;
+    background:#b99bdf;
+    border-radius:50%;
+    top:29px;
+    left:29px;
+    box-shadow:0 0 18px #b99bdf;
+}
+
+/* Gene expression signals */
+.pd-drug-atmosphere .pd-gene {
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#65cbb5;
+    animation:pdSignalPulse 2.5s ease-in-out infinite;
+    box-shadow:0 0 15px rgba(101,203,181,.6);
+}
+
+.pd-gene.one { top:23%; left:25%; }
+.pd-gene.two { top:70%; right:27%; animation-delay:1s; }
+.pd-gene.three { top:18%; right:38%; animation-delay:2s; }
+
+/* Drug-to-pathway signal */
+.pd-drug-atmosphere .pd-signal {
+    position:absolute;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#8768dc;
+    top:44%;
+    left:45%;
+    box-shadow:0 0 15px #8768dc;
+    animation:pdDrugTravel 5s ease-in-out infinite;
+}
+
+/* Pathway and research cards */
+.pd-panel,
+.pd-entity {
+    position:relative;
+    overflow:hidden;
+}
+
+.pd-panel:hover,
+.pd-entity:hover {
+    animation:pdGeneGlow 2s ease-in-out infinite;
+}
+
+/* Research headings */
+.pd-head h2::after {
+    background:linear-gradient(90deg,#8768dc,#ee8fc7,#65cbb5,#77a9ed);
+    background-size:300% 100%;
+    animation:pdShimmer 5s linear infinite;
+}
+
+/* Respect motion accessibility */
+@media(prefers-reduced-motion:reduce) {
+    .pd-pathway-network,
+    .pd-drug-molecule,
+    .pd-cancer-cell,
+    .pd-gene,
+    .pd-signal {
+        animation:none !important;
+    }
+}
+
 </style>''', unsafe_allow_html=True)
+st.markdown('\n<div class="pd-drug-atmosphere" aria-hidden="true">\n    <div class="pd-capsule one"></div>\n    <div class="pd-capsule two"></div>\n    <div class="pd-cell one"></div>\n    <div class="pd-cell two"></div>\n    <div class="pd-molecule one"></div>\n    <div class="pd-molecule two"></div>\n    <div class="pd-dna"></div>\n    <div class="pd-orb one"></div>\n    <div class="pd-orb two"></div>\n</div>\n', unsafe_allow_html=True)
 
 @st.cache_resource(show_spinner="Loading PathDSP model and research data...")
 def load_resources():
