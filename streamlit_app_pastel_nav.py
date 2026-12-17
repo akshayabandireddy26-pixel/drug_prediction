@@ -1383,6 +1383,11 @@ def login_screen():
                 )
 
             if submit:
+                print(
+                    "PATHDSP LOGIN DEBUG:",
+                    "username_present =", bool((email or "").strip()),
+                    "password_present =", bool((password or "").strip())
+                )
                 user = authenticate_user(email, password)
                 if user:
                     st.session_state.user = user
