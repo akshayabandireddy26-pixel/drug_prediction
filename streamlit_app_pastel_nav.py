@@ -1211,6 +1211,71 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
     visibility: visible !important;
 }
 
+
+
+/* =====================================================
+   PATHDSP WORKSPACE LAYOUT — CONSISTENT PAGE ALIGNMENT
+   Login screen is intentionally excluded.
+   ===================================================== */
+
+@media (min-width: 769px) {
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] {
+        position: sticky !important;
+        top: 0 !important;
+        align-self: start !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain;
+        z-index: 100 !important;
+        background: #ffffff !important;
+        border-right: 1px solid #eeeaf4 !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] > div {
+        height: 100% !important;
+        max-height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] {
+        min-width: 0 !important;
+        width: 100% !important;
+        position: relative !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMainBlockContainer"] {
+        width: 100% !important;
+        max-width: 1440px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding: 2rem clamp(1.5rem, 3vw, 3rem) 3rem !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Keep content readable on smaller screens. */
+@media (max-width: 768px) {
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMainBlockContainer"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 1.25rem 1rem 2rem !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Prevent horizontal layout shifts between pages. */
+.stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] {
+    min-width: 0 !important;
+}
+
+.stApp:not(:has(.pd-login-screen)) [data-testid="stMainBlockContainer"] {
+    box-sizing: border-box !important;
+}
+
 </style>''', unsafe_allow_html=True)
 st.markdown('\n<div class="pd-drug-atmosphere" aria-hidden="true">\n    <div class="pd-capsule one"></div>\n    <div class="pd-capsule two"></div>\n    <div class="pd-cell one"></div>\n    <div class="pd-cell two"></div>\n    <div class="pd-molecule one"></div>\n    <div class="pd-molecule two"></div>\n    <div class="pd-dna"></div>\n    <div class="pd-orb one"></div>\n    <div class="pd-orb two"></div>\n</div>\n', unsafe_allow_html=True)
 
