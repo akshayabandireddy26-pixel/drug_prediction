@@ -3,16 +3,8 @@ import json, sys, html
 import numpy as np
 import pandas as pd
 import streamlit as st
-import extra_streamlit_components as stx
 from datetime import datetime, timedelta
 import torch, duckdb, joblib
-from backend.app.auth import (
-    initialise_auth,
-    create_user,
-    authenticate_user,
-    issue_token,
-    verify_token
-)
 
 from backend.app.history import (
     initialise_history,
@@ -34,15 +26,7 @@ CELL_FILE = ROOT / "frontend" / "src" / "data" / "cellLineDatabase.json"
 sys.path.insert(0, str(ROOT))
 from backend.app.model import PathDSPFNN
 from backend.app.auth import initialise_auth, create_user, authenticate_user
-from backend.app.auth import (
-    initialise_auth,
-    create_user,
-    authenticate_user,
-    issue_token,
-    verify_token
-)
 st.set_page_config(page_title="PathDSP | Drug Sensitivity", page_icon="🧬", layout="wide")
-cookie_manager = stx.CookieManager(key="pathdsp_cookie_manager")
 st.markdown('''
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -564,7 +548,7 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
     z-index:1;
 }
 
-/* Drug capsules with a visible two-part design. */
+/* AI research nodes with a visible two-part design. */
 .pd-drug-atmosphere .pd-capsule {
     width:76px !important;
     height:29px !important;
@@ -739,6 +723,494 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
     }
 }
 
+
+/* PATHDSP SIDEBAR: NO ANIMATIONS */
+.stApp [data-testid="stSidebar"] {
+    background: #ffffff !important;
+    position: relative !important;
+    z-index: 100 !important;
+    isolation: isolate !important;
+    opacity: 1 !important;
+}
+.stApp [data-testid="stSidebar"] > div {
+    background: #ffffff !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+.stApp [data-testid="stSidebar"] * {
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
+}
+.stApp [data-testid="stSidebar"] [data-testid="stVerticalBlock"],
+.stApp [data-testid="stSidebar"] [data-testid="stButton"] {
+    position: relative !important;
+    z-index: 3 !important;
+}
+.stApp [data-testid="stSidebar"] [data-testid="stButton"] > button {
+    background: transparent !important;
+}
+.stApp [data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"],
+.stApp [data-testid="stSidebar"] [data-testid="stButton"] > button[data-testid="baseButton-primary"] {
+    background: linear-gradient(105deg,#8068bd,#b47db8) !important;
+    color: #ffffff !important;
+}
+
+/* Keep scientific animations in the main dashboard only. */
+.stApp [data-testid="stMain"] {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+
+/* PATHDSP LOGIN FORM: STATIC AND CLEAR */
+
+/* Remove full-page moving decorations while login is visible. */
+.stApp:has(.pd-login-screen) .pd-drug-atmosphere {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+.stApp:has(.pd-login-screen)::before,
+.stApp:has(.pd-login-screen)::after {
+    animation: none !important;
+}
+
+/* Keep the login form panel clean and fully opaque. */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] {
+    background: #ffffff !important;
+    opacity: 1 !important;
+    animation: none !important;
+    box-shadow: 0 16px 45px rgba(105,78,145,.11) !important;
+}
+
+/* No moving effects anywhere inside the login form. */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] * {
+    animation: none !important;
+    transition: none !important;
+    text-shadow: none !important;
+}
+
+/* Keep fields, tabs and buttons clearly visible. */
+.stApp:has(.pd-login-screen) .stTextInput,
+.stApp:has(.pd-login-screen) .stTextInput input,
+.stApp:has(.pd-login-screen) .stForm,
+.stApp:has(.pd-login-screen) [data-baseweb="tab-list"],
+.stApp:has(.pd-login-screen) [data-baseweb="tab"],
+.stApp:has(.pd-login-screen) .stFormSubmitButton {
+    position: relative !important;
+    z-index: 5 !important;
+    opacity: 1 !important;
+}
+
+.stApp:has(.pd-login-screen) .stTextInput input {
+    background: #fbfaff !important;
+    color: #403750 !important;
+}
+
+/* Preserve animations inside the left scientific illustration only. */
+.stApp:has(.pd-login-screen) .pd-login-visual {
+    animation: loginReveal .8s ease both;
+}
+.stApp:has(.pd-login-screen) .pd-login-visual .cell-core {
+    animation: cellBreathe 5s ease-in-out infinite !important;
+}
+.stApp:has(.pd-login-screen) .pd-login-visual .path-node {
+    animation: pathwayPulse 3s ease-in-out infinite !important;
+}
+.stApp:has(.pd-login-screen) .pd-login-visual .dna-art {
+    animation: dnaDrift 5s ease-in-out infinite !important;
+}
+
+
+/* MALCL LOGIN: animated research illustration only */
+@keyframes malclCellPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.055); }
+}
+@keyframes malclNodePulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+}
+@keyframes malclDnaFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+.stApp:has(.pd-login-screen) .pd-login-visual .cell-core {
+    transform-box: fill-box !important;
+    transform-origin: center !important;
+    animation: malclCellPulse 3.5s ease-in-out infinite !important;
+}
+.stApp:has(.pd-login-screen) .pd-login-visual .path-node {
+    animation: malclNodePulse 1.8s ease-in-out infinite !important;
+}
+.stApp:has(.pd-login-screen) .pd-login-visual .dna-art {
+    animation: malclDnaFloat 3.5s ease-in-out infinite !important;
+}
+.stApp:has(.pd-login-screen) .pd-login-visual {
+    animation: loginReveal .8s ease both !important;
+}
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"],
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] *,
+.stApp:has(.pd-login-screen) .stTextInput,
+.stApp:has(.pd-login-screen) .stTextInput *,
+.stApp:has(.pd-login-screen) .stForm,
+.stApp:has(.pd-login-screen) .stFormSubmitButton {
+    animation: none !important;
+}
+
+
+
+/* PATHDSP FULL-SCREEN AMBIENT BACKGROUND */
+
+.stApp:has(.pd-login-screen) {
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(75,190,220,.22), transparent 32%),
+        radial-gradient(ellipse at 88% 16%, rgba(174,105,230,.24), transparent 34%),
+        radial-gradient(ellipse at 78% 82%, rgba(75,190,220,.16), transparent 35%),
+        radial-gradient(ellipse at 18% 88%, rgba(207,105,204,.18), transparent 35%),
+        linear-gradient(135deg,#101a3b 0%,#202451 48%,#111b3b 100%) !important;
+    background-attachment: fixed !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"],
+.stApp:has(.pd-login-screen) [data-testid="stMain"],
+.stApp:has(.pd-login-screen) [data-testid="stMainBlockContainer"] {
+    background: transparent !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"] {
+    position: relative;
+    isolation: isolate;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(91,224,245,.30) 0 2px, transparent 4px),
+        radial-gradient(circle at 32% 72%, rgba(211,132,255,.38) 0 3px, transparent 6px),
+        radial-gradient(circle at 72% 22%, rgba(103,210,255,.34) 0 2px, transparent 5px),
+        radial-gradient(circle at 85% 68%, rgba(239,139,226,.32) 0 3px, transparent 6px),
+        radial-gradient(circle at 52% 48%, rgba(129,143,255,.22) 0 2px, transparent 5px),
+        radial-gradient(ellipse at 50% 50%, rgba(87,113,210,.10), transparent 65%);
+    background-size: 420px 360px, 520px 440px, 460px 390px, 540px 460px, 380px 420px, 100% 100%;
+    animation: pdAmbientFloat 24s ease-in-out infinite alternate;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .48;
+    background-image:
+        radial-gradient(circle, rgba(120,224,255,.75) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(220,153,255,.65) 0 1px, transparent 2px),
+        linear-gradient(115deg, transparent 46%, rgba(94,198,235,.10) 49%, transparent 52%),
+        linear-gradient(25deg, transparent 46%, rgba(191,126,236,.09) 49%, transparent 52%);
+    background-size: 95px 95px, 137px 137px, 520px 520px, 640px 640px;
+    background-position: 0 0, 45px 30px, 0 0, 100px 50px;
+    animation: pdParticleDrift 38s linear infinite;
+}
+
+@keyframes pdAmbientFloat {
+    0% {
+        transform: translate3d(-1.5%, -1%, 0) scale(1);
+        filter: hue-rotate(0deg);
+    }
+    50% {
+        transform: translate3d(1%, 1.5%, 0) scale(1.04);
+    }
+    100% {
+        transform: translate3d(1.5%, -1%, 0) scale(1.02);
+        filter: hue-rotate(14deg);
+    }
+}
+
+@keyframes pdParticleDrift {
+    from { background-position: 0 0, 45px 30px, 0 0, 100px 50px; }
+    to { background-position: 95px 190px, -92px 167px, 260px 260px, -220px 320px; }
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"]::before,
+    .stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"]::after {
+        animation: none !important;
+    }
+}
+
+
+
+/* PATHDSP SCIENTIFIC SYMBOL BACKGROUND */
+.stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"] {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3ClinearGradient%20id%3D%22glow%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2355e5ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c17bff%22/%3E%3C/linearGradient%3E%0A%20%20%20%20%20%20%3CradialGradient%20id%3D%22cell%22%3E%3Cstop%20stop-color%3D%22%23ed9aff%22%20stop-opacity%3D%22.8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238c55df%22%20stop-opacity%3D%22.15%22/%3E%3C/radialGradient%3E%0A%20%20%20%20%20%20%3Cfilter%20id%3D%22blur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%22/%3E%3C/filter%3E%0A%20%20%20%20%3C/defs%3E%0A%20%20%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23glow%29%22%20stroke-width%3D%224%22%20opacity%3D%22.68%22%3E%0A%20%20%20%20%20%20%3C%21--%20DNA%20helix%2C%20left%20edge%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M-20%2040%20C180%20120%2010%20220%20180%20310%20S10%20500%20170%20610%20S20%20790%20160%20920%22/%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M160%2040%20C-20%20120%20150%20220%20-20%20310%20S150%20500%20-10%20610%20S140%20790%20-20%20920%22/%3E%0A%20%20%20%20%20%20%3Cg%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M30%2085L110%2085%20M18%20150L125%20150%20M35%20220L100%20220%20M30%20285L115%20285%20M35%20360L105%20360%20M30%20435L115%20435%20M35%20510L105%20510%20M25%20585L120%20585%20M30%20660L110%20660%20M25%20735L120%20735%20M25%20810L110%20810%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20molecular%20network%20top%20right%20--%3E%0A%20%20%20%20%20%20%3Cg%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M1120%2070L1200%2035L1280%2090L1360%2045L1440%20105L1520%2060%20M1200%2035L1220%20150L1300%20190L1360%2045%20M1280%2090L1350%20145L1440%20105L1510%20180%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%237beaff%22%20stroke%3D%22none%22%3E%3Ccircle%20cx%3D%221120%22%20cy%3D%2270%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%221200%22%20cy%3D%2235%22%20r%3D%2216%22/%3E%3Ccircle%20cx%3D%221280%22%20cy%3D%2290%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%221360%22%20cy%3D%2245%22%20r%3D%2215%22/%3E%3Ccircle%20cx%3D%221440%22%20cy%3D%22105%22%20r%3D%2213%22/%3E%3Ccircle%20cx%3D%221520%22%20cy%3D%2260%22%20r%3D%2211%22/%3E%3Ccircle%20cx%3D%221220%22%20cy%3D%22150%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%221300%22%20cy%3D%22190%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%221350%22%20cy%3D%22145%22%20r%3D%229%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20molecular%20structure%20upper%20left%20--%3E%0A%20%20%20%20%20%20%3Cg%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22M250%20100L300%2070L350%20100L400%2070L450%20100L500%2070%20M300%2070L300%2020%20M350%20100L350%20150%20M450%20100L450%20150%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%23d59aff%22%20stroke%3D%22none%22%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22100%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2270%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22100%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%2270%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22100%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%2270%22%20r%3D%2212%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20cancer%20cell%20lower%20left%20--%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate%28170%20700%29%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20r%3D%22105%22%20fill%3D%22url%28%23cell%29%22%20stroke%3D%22%23c17bff%22%20stroke-width%3D%225%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20r%3D%2242%22%20fill%3D%22%23bd83f3%22%20fill-opacity%3D%22.45%22%20stroke%3D%22%23e2a5ff%22%20stroke-width%3D%223%22/%3E%0A%20%20%20%20%20%20%20%20%3Cg%20stroke%3D%22%23d69aff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20-105L-8%20-150%20M70%20-75L105%20-110%20M105%200L150%205%20M70%2075L105%20110%20M0%20105L5%20150%20M-75%2070L-115%20105%20M-105%200L-150%20-5%20M-70%20-75L-110%20-110%22/%3E%0A%20%20%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%20%20%3Cg%20fill%3D%22%23f0b4ff%22%3E%3Ccircle%20cx%3D%22-35%22%20cy%3D%22-30%22%20r%3D%228%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2230%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22-45%22%20r%3D%226%22/%3E%3Ccircle%20cx%3D%22-42%22%20cy%3D%2240%22%20r%3D%227%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20drug%20capsule%20--%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate%28570%20180%29%20rotate%28-28%29%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22-68%22%20y%3D%22-27%22%20width%3D%22136%22%20height%3D%2254%22%20rx%3D%2227%22%20fill%3D%22%239c79ef%22%20fill-opacity%3D%22.3%22%20stroke%3D%22%23d6a2ff%22%20stroke-width%3D%224%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0%20-26V26%22%20stroke%3D%22%2365e5ff%22%20stroke-width%3D%224%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-66%200A27%2027%200%200%201%20-39%20-27H0V27H-39A27%2027%200%200%201%20-66%200%22%20fill%3D%22%236adcf4%22%20fill-opacity%3D%22.45%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20data%20panels%20right%20--%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate%281320%20390%29%22%20stroke%3D%22%2371e7ff%22%20stroke-width%3D%223%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%22-5%22%20y%3D%22-5%22%20width%3D%22245%22%20height%3D%22190%22%20rx%3D%2218%22%20fill%3D%22%23253d79%22%20fill-opacity%3D%22.25%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M20%2035H205%20M20%2065H170%20M20%2095H190%20M20%20125H130%22%20opacity%3D%22.65%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M20%20155L55%20130L85%20145L120%20100L150%20115L185%2065L215%2080%22%20stroke%3D%22%23dc91ff%22%20stroke-width%3D%225%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20protein%20ribbon%20lower%20right%20--%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22translate%281120%20760%29%22%20stroke%3D%22%23b99aff%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-130%2020C-90%20-110%20-30%20120%2020%20-20S100%20-100%20145%2010%22%20/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M-100%2075C-40%20-45%2020%20130%2075%2025S130%20-25%20180%2065%22%20stroke%3D%22%2363dff5%22%20stroke-width%3D%227%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%20%20%3C%21--%20floating%20pathway%20nodes%20--%3E%0A%20%20%20%20%20%20%3Cg%20stroke%3D%22%237deaff%22%20stroke-width%3D%222%22%20opacity%3D%22.65%22%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M700%20650L770%20610L840%20655L910%20610L980%20650%22/%3E%0A%20%20%20%20%20%20%20%20%3Cg%20fill%3D%22%2375e8ff%22%3E%3Ccircle%20cx%3D%22700%22%20cy%3D%22650%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%22770%22%20cy%3D%22610%22%20r%3D%2211%22/%3E%3Ccircle%20cx%3D%22840%22%20cy%3D%22655%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%22910%22%20cy%3D%22610%22%20r%3D%2211%22/%3E%3Ccircle%20cx%3D%22980%22%20cy%3D%22650%22%20r%3D%229%22/%3E%3C/g%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+    animation: pdScientificBackground 32s ease-in-out infinite alternate;
+}
+@keyframes pdScientificBackground {
+    0% { background-position: 48% 48%; }
+    100% { background-position: 52% 52%; }
+}
+.stApp:has(.pd-login-screen) [data-testid="stMain"],
+.stApp:has(.pd-login-screen) [data-testid="stMainBlockContainer"] {
+    background: transparent !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    .stApp:has(.pd-login-screen) [data-testid="stAppViewContainer"] {
+        animation: none !important;
+    }
+}
+
+
+/* PATHDSP LOGIN TEXT VISIBILITY FIX */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255,255,255,0.97) !important;
+    color: #38324b !important;
+    border: 1px solid rgba(255,255,255,0.95) !important;
+    box-shadow: 0 18px 55px rgba(5,12,35,0.28) !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h1,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h2,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h3 {
+    color: #34294d !important;
+    opacity: 1 !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] p,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"],
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] label {
+    color: #514666 !important;
+    opacity: 1 !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] .pd-eyebrow {
+    color: #8763bd !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    opacity: 1 !important;
+}
+
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] .pd-note {
+    color: #817493 !important;
+}
+
+
+/* PATHDSP CREAM-WHITE LOGIN HEADING */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h2,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h2 *,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] .pd-eyebrow,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"] p {
+    color: #FFF4E2 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #FFF4E2 !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,.35) !important;
+}
+
+
+/* PATHDSP FINAL LOGIN CONTRAST FIX */
+
+/* Dark translucent login card */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(17, 25, 65, 0.88) !important;
+    border: 1px solid rgba(220, 210, 255, 0.35) !important;
+    border-radius: 25px !important;
+    box-shadow: 0 18px 55px rgba(0,0,0,0.30) !important;
+}
+
+/* Cream-white headings and welcome text */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h1,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h2,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h3,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] p,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] span,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] label,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"],
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"] * {
+    color: #FFF4E2 !important;
+    -webkit-text-fill-color: #FFF4E2 !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.25) !important;
+}
+
+/* Email and password labels */
+.stApp:has(.pd-login-screen) .stTextInput label,
+.stApp:has(.pd-login-screen) .stTextInput label p,
+.stApp:has(.pd-login-screen) .stTextInput label span {
+    color: #FFF4E2 !important;
+    -webkit-text-fill-color: #FFF4E2 !important;
+    opacity: 1 !important;
+}
+
+/* Keep input fields light and readable */
+.stApp:has(.pd-login-screen) .stTextInput input {
+    background: #FFF9EE !important;
+    color: #302747 !important;
+    -webkit-text-fill-color: #302747 !important;
+    border: 1px solid #E7D9F4 !important;
+}
+
+/* Placeholder text */
+.stApp:has(.pd-login-screen) .stTextInput input::placeholder {
+    color: #81758C !important;
+    -webkit-text-fill-color: #81758C !important;
+    opacity: 1 !important;
+}
+
+/* Keep sign-in button purple */
+.stApp:has(.pd-login-screen) .stFormSubmitButton button {
+    background: linear-gradient(100deg,#8768dc,#b17bc8) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+
+/* MATCH LOGIN HEADING AND WELCOME TEXT TO INPUT LABEL */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] h2,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] .pd-eyebrow,
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stMarkdownContainer"] p {
+    color: #FFF4E2 !important;
+    -webkit-text-fill-color: #FFF4E2 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+
+/* EXACT LOGIN HEADING COLOUR MATCH */
+.stApp:has(.pd-login-screen) .pd-login-title,
+.stApp:has(.pd-login-screen) .pd-login-title *,
+.stApp:has(.pd-login-screen) .pd-login-welcome,
+.stApp:has(.pd-login-screen) .pd-eyebrow {
+    color: #FFF4E2 !important;
+    -webkit-text-fill-color: #FFF4E2 !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 5px rgba(0,0,0,.25) !important;
+}
+
+.stApp:has(.pd-login-screen) .pd-login-title {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}
+
+.stApp:has(.pd-login-screen) .pd-login-welcome {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    margin: 12px 0 20px !important;
+}
+
+
+/* PATHDSP COMPACT LOGIN SPACING FIX */
+
+/* Reduce gaps inside the login card */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] {
+    gap: 0.55rem !important;
+}
+
+/* PathDSP heading */
+.stApp:has(.pd-login-screen) .pd-login-title {
+    margin: 0 0 5px 0 !important;
+    line-height: 1.15 !important;
+}
+
+/* Research workspace access */
+.stApp:has(.pd-login-screen) .pd-eyebrow {
+    display: block !important;
+    margin: 0 0 5px 0 !important;
+    line-height: 1.3 !important;
+}
+
+/* Welcome message */
+.stApp:has(.pd-login-screen) .pd-login-welcome {
+    margin: 5px 0 8px 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Reduce space before the form */
+.stApp:has(.pd-login-screen) [data-testid="stForm"] {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Reduce space between form fields */
+.stApp:has(.pd-login-screen) [data-testid="stForm"] [data-testid="stVerticalBlock"] {
+    gap: 0.55rem !important;
+}
+
+/* Compact labels and input fields */
+.stApp:has(.pd-login-screen) .stTextInput {
+    margin-bottom: 0 !important;
+}
+
+.stApp:has(.pd-login-screen) .stTextInput label {
+    margin-bottom: 3px !important;
+}
+
+/* Compact login card padding */
+.stApp:has(.pd-login-screen) [data-testid="stVerticalBlockBorderWrapper"] {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+
+/* REMOVE DISTRACTING LARGE GLOWING ORBS ON LOGIN */
+.stApp:has(.pd-login-screen) .pd-drug-atmosphere .pd-orb {
+    display: none !important;
+    opacity: 0 !important;
+    animation: none !important;
+    filter: none !important;
+}
+
+
+
+/* REMOVE OVERSIZED GLOWING DOTS - KEEP SCIENTIFIC ANIMATIONS */
+
+.stApp:has(.pd-login-screen)::before,
+.stApp:has(.pd-login-screen)::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.stApp:has(.pd-login-screen) .pd-login-visual::before,
+.stApp:has(.pd-login-screen) .pd-login-visual::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.stApp:has(.pd-login-screen) .pd-drug-atmosphere .pd-cell {
+    box-shadow: none !important;
+}
+
+.stApp:has(.pd-login-screen) .pd-drug-atmosphere .pd-cell::after {
+    display: none !important;
+    content: none !important;
+    box-shadow: none !important;
+}
+
+/* Keep capsules, DNA and molecular animations visible */
+.stApp:has(.pd-login-screen) .pd-drug-atmosphere {
+    display: block !important;
+    visibility: visible !important;
+}
+
 </style>''', unsafe_allow_html=True)
 st.markdown('\n<div class="pd-drug-atmosphere" aria-hidden="true">\n    <div class="pd-capsule one"></div>\n    <div class="pd-capsule two"></div>\n    <div class="pd-cell one"></div>\n    <div class="pd-cell two"></div>\n    <div class="pd-molecule one"></div>\n    <div class="pd-molecule two"></div>\n    <div class="pd-dna"></div>\n    <div class="pd-orb one"></div>\n    <div class="pd-orb two"></div>\n</div>\n', unsafe_allow_html=True)
 
@@ -828,7 +1300,7 @@ def login_screen():
             <circle cx="380" cy="270" r="10" fill="#b18cde"/>
           </g>
 
-          <!-- Central cancer cell -->
+          <!-- Central AI malware-analysis core -->
           <g class="cell-core">
             <circle cx="250" cy="170" r="83" fill="#d7b4ef" opacity=".3" filter="url(#glow)"/>
             <path d="M250 88 C290 78 329 116 330 160 C347 201 305 248 266 250 C218 267 172 229 170 187 C155 143 195 99 250 88Z"
@@ -852,7 +1324,7 @@ def login_screen():
             <path d="M58 39 L94 39 M49 76 L103 76 M49 113 L103 113 M58 150 L94 150"/>
           </g>
 
-          <!-- Drug capsules -->
+          <!-- AI research nodes -->
           <g transform="translate(370 155) rotate(-32)">
             <rect x="0" y="0" width="76" height="28" rx="14" fill="#fff" stroke="#b38cdb" stroke-width="2"/>
             <path d="M38 1 V27" stroke="#b38cdb" stroke-width="2"/>
@@ -875,12 +1347,12 @@ def login_screen():
           </g>
         </svg>
         <div style="text-align:center">
-          <span class="pd-eyebrow">CANCER PHARMACOGENOMICS</span>
-          <h2>Understand the pathways behind drug response.</h2>
-          <p>Explore cancer biology, drug sensitivity and explainable AI in one research workspace.</p>
-          <span class="science-tag">DRUG DISCOVERY</span>
+          <span class="pd-eyebrow">PATHDSP RESEARCH PROJECT</span>
+          <h2>Explainable drug sensitivity prediction through cancer pathway enrichment.</h2>
+          <p>Explore cancer pathways, drug response and explainable AI for improved drug sensitivity prediction.</p>
+          <span class="science-tag">DRUG SENSITIVITY</span>
           <span class="science-tag">CANCER PATHWAYS</span>
-          <span class="science-tag">AI RESEARCH</span>
+          <span class="science-tag">EXPLAINABLE AI</span>
         </div>
         </div>
         """
@@ -888,106 +1360,45 @@ def login_screen():
 
     with right:
         with st.container(border=True):
-            st.markdown("## 🧬 PathDSP")
+            st.markdown('<h2 class="pd-login-title">🧬 PathDSP</h2>', unsafe_allow_html=True)
             st.markdown(
                 '<span class="pd-eyebrow">RESEARCH WORKSPACE ACCESS</span>',
                 unsafe_allow_html=True
             )
-            st.write("Welcome back. Sign in to continue your research.")
+            st.markdown('<p class="pd-login-welcome">Welcome back. Sign in to continue your research.</p>', unsafe_allow_html=True)
 
-            login_tab, register_tab = st.tabs(["Sign in", "Create account"])
+            with st.form("login_form"):
+                email = st.text_input(
+                    "Email or username",
+                    placeholder="Enter any email or username"
+                )
+                password = st.text_input(
+                    "Password",
+                    type="password",
+                    placeholder="Enter any password"
+                )
+                submit = st.form_submit_button(
+                    "Sign in to PathDSP",
+                    use_container_width=True
+                )
 
-            with login_tab:
-                with st.form("login_form"):
-                    email = st.text_input(
-                        "Email address",
-                        placeholder="you@example.com"
-                    )
-                    password = st.text_input("Password", type="password")
-                    remember_me = st.checkbox("Remember me on this device")
-                    submit = st.form_submit_button(
-                        "Sign in to PathDSP",
-                        use_container_width=True
-                    )
-
-                if submit:
-                    try:
-                        user = authenticate_user(email.strip(), password)
-
-                        if user:
-                            st.session_state.user = user
-                            st.session_state.remember_me = remember_me
-
-                            if remember_me:
-                                token = issue_token(user, remember=True)
-                                cookie_manager.set(
-                                    "pathdsp_token",
-                                    token,
-                                    expires_at=datetime.now() + timedelta(days=30)
-                                )
-                            else:
-                                cookie_manager.delete("pathdsp_token")
-
-                            st.success("Login successful!")
-                            st.rerun()
-                        else:
-                            st.error("Incorrect email or password.")
-                    except Exception as e:
-                        st.error(str(e))
-
-            with register_tab:
-                with st.form("register_form"):
-                    name = st.text_input("Full name")
-                    new_email = st.text_input("Email address")
-                    pw = st.text_input(
-                        "Password (minimum 10 characters)",
-                        type="password"
-                    )
-                    confirm = st.text_input("Confirm password", type="password")
-                    create = st.form_submit_button(
-                        "Create account",
-                        use_container_width=True
-                    )
-
-                if create:
-                    if len(name.strip()) < 2:
-                        st.error("Please enter your full name.")
-                    elif len(pw) < 10:
-                        st.error("For a new account, password must contain at least 10 characters.")
-                    elif pw != confirm:
-                        st.error("Passwords do not match.")
-                    else:
-                        try:
-                            create_user(name.strip(), new_email.strip(), pw)
-                            st.success("Account created. Please sign in.")
-                        except Exception as e:
-                            st.error(str(e))
+            if submit:
+                user = authenticate_user(email, password)
+                if user:
+                    st.session_state.user = user
+                    st.success("Login successful!")
+                    st.rerun()
+                else:
+                    st.error("Enter both username and password.")
 
             st.markdown(
-                '<p class="pd-note">🛡 Secure account access · Research use only</p>',
+                '<p class="pd-note">PathDSP Research Workspace</p>',
                 unsafe_allow_html=True
             )
 
 
 if "user" not in st.session_state:
     st.session_state.user = None
-
-# Restore login from a previously saved browser cookie.
-if not st.session_state.user:
-    try:
-        saved_cookies = cookie_manager.get_all()
-
-        if saved_cookies:
-            saved_token = saved_cookies.get("pathdsp_token")
-
-            if saved_token:
-                restored_user = verify_token(saved_token)
-
-                if restored_user:
-                    st.session_state.user = restored_user
-
-    except Exception:
-        pass
 
 if not st.session_state.user:
     try:
@@ -1015,7 +1426,7 @@ NAV = ["Dashboard", "Drug Prediction", "Drug Database", "Cancer Cell Lines", "Dr
        "Dataset Management", "About PathDSP"]
 if "page" not in st.session_state: st.session_state.page = "Dashboard"
 with st.sidebar:
-    st.markdown("## 🧬 PathDSP"); st.caption("RESEARCH PLATFORM"); st.markdown("---"); st.caption("WORKSPACE")
+    st.markdown('<h2 class="pd-login-title">🧬 PathDSP</h2>', unsafe_allow_html=True); st.caption("RESEARCH PLATFORM"); st.markdown("---"); st.caption("WORKSPACE")
     for item in NAV:
         if st.button(item, key="nav_"+item, use_container_width=True,
                      type="primary" if st.session_state.page == item else "secondary"):
@@ -1025,11 +1436,6 @@ with st.sidebar:
     st.caption(f"Signed in: {user.get('full_name', user.get('email', 'Researcher'))}")
 
     if st.button("↪ Logout", use_container_width=True):
-        try:
-            cookie_manager.delete("pathdsp_token")
-        except Exception:
-            pass
-
         st.session_state.user = None
         st.session_state.page = "Dashboard"
         st.rerun()
