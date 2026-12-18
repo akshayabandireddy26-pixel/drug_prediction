@@ -1486,6 +1486,27 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
 }
 
 
+
+
+/* Keep dashboard content clear of the fixed sidebar */
+@media (min-width: 769px) {
+
+    .stApp [data-testid="stAppViewContainer"]:has(.pd-sidebar-collapsed)
+    [data-testid="stMain"] {
+        margin-left: 82px !important;
+        width: calc(100% - 82px) !important;
+        max-width: calc(100% - 82px) !important;
+    }
+
+    .stApp [data-testid="stAppViewContainer"]:has(.pd-sidebar-expanded)
+    [data-testid="stMain"] {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+    }
+}
+
+
 </style>''', unsafe_allow_html=True)
 st.markdown('\n<div class="pd-drug-atmosphere" aria-hidden="true">\n    <div class="pd-capsule one"></div>\n    <div class="pd-capsule two"></div>\n    <div class="pd-cell one"></div>\n    <div class="pd-cell two"></div>\n    <div class="pd-molecule one"></div>\n    <div class="pd-molecule two"></div>\n    <div class="pd-dna"></div>\n    <div class="pd-orb one"></div>\n    <div class="pd-orb two"></div>\n</div>\n', unsafe_allow_html=True)
 
@@ -1724,34 +1745,32 @@ if "sidebar_collapsed" not in st.session_state:
     st.session_state.sidebar_collapsed = False
 
 with st.sidebar:
-    if st.session_state.sidebar_collapsed:
+    collapsed = st.session_state.sidebar_collapsed
+
+    if collapsed:
         st.markdown('<div class="pd-sidebar-collapsed"></div>', unsafe_allow_html=True)
     else:
         st.markdown('<div class="pd-sidebar-expanded"></div>', unsafe_allow_html=True)
-
-    st.markdown(
-        '<h2 class="pd-login-title">🧬 PathDSP</h2>',
-        unsafe_allow_html=True
-    )
-
-    st.caption("RESEARCH PLATFORM")
+        st.markdown('<h2 class="pd-login-title">🧬 PathDSP</h2>', unsafe_allow_html=True)
+        st.caption("RESEARCH PLATFORM")
 
     with st.container(key="pd_sidebar_toggle_wrap"):
         if st.button(
             "",
             key="pd_sidebar_toggle",
-            icon=":material/chevron_right:" if st.session_state.sidebar_collapsed else ":material/chevron_left:",
+            icon=":material/chevron_right:" if collapsed else ":material/chevron_left:",
             use_container_width=True,
             help="Expand or collapse navigation"
         ):
-            st.session_state.sidebar_collapsed = not st.session_state.sidebar_collapsed
+            st.session_state.sidebar_collapsed = not collapsed
             st.rerun()
 
-    st.markdown("---")
-    st.caption("WORKSPACE")
+    if not collapsed:
+        st.markdown("---")
+        st.caption("WORKSPACE")
 
     for item, icon in NAV_ITEMS:
-        button_label = "" if st.session_state.sidebar_collapsed else item
+        button_label = "" if collapsed else item
 
         if st.button(
             button_label,
@@ -1764,16 +1783,17 @@ with st.sidebar:
             st.session_state.page = item
             st.rerun()
 
-    st.markdown("---")
-    st.caption(f"Signed in: {user.get('full_name', user.get('email', 'Researcher'))}")
+    if not collapsed:
+        st.markdown("---")
+        st.caption(f"Signed in: {user.get('full_name', user.get('email', 'Researcher'))}")
 
-    if st.button("Logout", icon=":material/logout:", use_container_width=True, key="pd_logout"):
-        st.session_state.user = None
-        st.session_state.page = "Dashboard"
-        st.session_state.sidebar_collapsed = False
-        st.rerun()
+        if st.button("Logout", icon=":material/logout:", use_container_width=True, key="pd_logout"):
+            st.session_state.user = None
+            st.session_state.page = "Dashboard"
+            st.session_state.sidebar_collapsed = False
+            st.rerun()
 
-    st.caption("PathDSP Research Prototype")
+        st.caption("PathDSP Research Prototype")
 
 page = st.session_state.page
 
