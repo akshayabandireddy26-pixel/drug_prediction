@@ -727,7 +727,6 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
 /* PATHDSP SIDEBAR: NO ANIMATIONS */
 .stApp [data-testid="stSidebar"] {
     background: #ffffff !important;
-    position: relative !important;
     z-index: 100 !important;
     isolation: isolate !important;
     opacity: 1 !important;
@@ -1220,25 +1219,45 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
 
 @media (min-width: 769px) {
 
+    /* Independent scrolling: fixed sidebar and separate main workspace. */
     .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] {
-        position: sticky !important;
+        position: fixed !important;
         top: 0 !important;
-        align-self: start !important;
         height: 100vh !important;
         max-height: 100vh !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        overscroll-behavior: contain;
+        overflow: hidden !important;
         z-index: 100 !important;
         background: #ffffff !important;
         border-right: 1px solid #eeeaf4 !important;
     }
 
     .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] > div {
-        height: 100% !important;
-        max-height: 100% !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
+        overscroll-behavior: contain !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] {
+        height: 100vh !important;
+        min-height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain !important;
+        align-self: stretch !important;
+        box-sizing: border-box !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] > div {
+        min-height: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMainBlockContainer"] {
+        min-height: calc(100vh - 1px) !important;
+        box-sizing: border-box !important;
     }
 
     .stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] {
@@ -1275,6 +1294,197 @@ div[data-testid="stDataFrame"]{border:1px solid #eeeaf3;border-radius:12px;overf
 .stApp:not(:has(.pd-login-screen)) [data-testid="stMainBlockContainer"] {
     box-sizing: border-box !important;
 }
+
+
+
+
+
+/* ==========================================
+   FINAL PATHDSP DESKTOP INDEPENDENT SCROLL
+========================================== */
+
+@media (min-width: 769px) {
+
+    html, body, .stApp {
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .stApp [data-testid="stAppViewContainer"] {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow: hidden !important;
+    }
+
+    /* Left sidebar: fixed position, independent scrolling */
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow: hidden !important;
+        z-index: 100 !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] > div {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain !important;
+    }
+
+    /* Right workspace: full-height independent scrolling */
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain !important;
+        position: relative !important;
+        z-index: 2 !important;
+    }
+
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMainBlockContainer"] {
+        min-height: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+
+/* ==========================================
+   PATHDSP COLLAPSIBLE SIDEBAR
+========================================== */
+
+/* Smooth sidebar width transition */
+.stApp [data-testid="stSidebar"] {
+    transition: width .28s ease, min-width .28s ease;
+    background: #ffffff !important;
+}
+
+/* Collapsed state: icons remain visible */
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed) {
+    width: 82px !important;
+    min-width: 82px !important;
+    max-width: 82px !important;
+}
+
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed)
+[data-testid="stButton"] > button {
+    justify-content: center !important;
+    padding: .65rem .35rem !important;
+    text-align: center !important;
+    font-size: 0 !important;
+}
+
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed)
+[data-testid="stButton"] > button [data-testid="stIconMaterial"],
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed)
+[data-testid="stButton"] > button svg {
+    font-size: 21px !important;
+    width: 21px !important;
+    height: 21px !important;
+}
+
+/* Keep toggle button usable */
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed)
+[data-testid="stButton"]:has(button[key="pd_sidebar_toggle"]) {
+    width: 100%;
+}
+
+/* Expanded state */
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-expanded) {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+}
+
+/* Mobile: compact sidebar when collapsed */
+@media (max-width: 768px) {
+    .stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed) {
+        width: 76px !important;
+        min-width: 76px !important;
+        max-width: 76px !important;
+    }
+
+    .stApp [data-testid="stSidebar"]:has(.pd-sidebar-expanded) {
+        width: 250px !important;
+        min-width: 250px !important;
+        max-width: 250px !important;
+    }
+}
+
+
+
+/* Keep expand/collapse arrow visible in icon-only mode */
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed)
+.st-key-pd_sidebar_toggle_wrap [data-testid="stButton"] > button {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-size: 20px !important;
+    min-height: 42px !important;
+    color: #674a9b !important;
+}
+
+.stApp [data-testid="stSidebar"]:has(.pd-sidebar-collapsed)
+.st-key-pd_sidebar_toggle_wrap [data-testid="stIconMaterial"] {
+    display: inline-flex !important;
+    visibility: visible !important;
+}
+
+
+
+/* PATHDSP FINAL SIDEBAR AND SCROLL FIX */
+
+/* Hide Streamlit's duplicate native sidebar arrow.
+   Keep the custom PathDSP expand/collapse button. */
+.stApp [data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+}
+
+/* Lock the application to the viewport. */
+@media (min-width: 769px) {
+    html, body, .stApp {
+        height: 100vh !important;
+        overflow: hidden !important;
+    }
+
+    .stApp [data-testid="stAppViewContainer"] {
+        height: 100vh !important;
+        overflow: hidden !important;
+    }
+
+    /* Sidebar outer frame */
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stSidebar"] {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow: hidden !important;
+    }
+
+    /* Actual sidebar content scroll area */
+    .stApp:not(:has(.pd-login-screen))
+    [data-testid="stSidebarContent"] {
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior-y: contain !important;
+    }
+
+    /* Main workspace gets its own full-height scroll area */
+    .stApp:not(:has(.pd-login-screen)) [data-testid="stMain"] {
+        height: 100vh !important;
+        min-height: 0 !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior-y: contain !important;
+    }
+}
+
 
 </style>''', unsafe_allow_html=True)
 st.markdown('\n<div class="pd-drug-atmosphere" aria-hidden="true">\n    <div class="pd-capsule one"></div>\n    <div class="pd-capsule two"></div>\n    <div class="pd-cell one"></div>\n    <div class="pd-cell two"></div>\n    <div class="pd-molecule one"></div>\n    <div class="pd-molecule two"></div>\n    <div class="pd-dna"></div>\n    <div class="pd-orb one"></div>\n    <div class="pd-orb two"></div>\n</div>\n', unsafe_allow_html=True)
@@ -1492,23 +1702,75 @@ except Exception as e:
 (model, scaler, feature_cols, con, drugs, cells, model_metrics, validation, shap_data,
  drug_catalog, cell_catalog, drug_lookup, cell_lookup) = R
 user = st.session_state.user
-NAV = ["Dashboard", "Drug Prediction", "Drug Database", "Cancer Cell Lines", "Drug–Cancer Comparison",
-       "Pathway Analysis", "SHAP Explainability", "Prediction History", "Model Performance",
-       "Dataset Management", "About PathDSP"]
-if "page" not in st.session_state: st.session_state.page = "Dashboard"
+NAV_ITEMS = [
+    ("Dashboard", ":material/dashboard:"),
+    ("Drug Prediction", ":material/medication:"),
+    ("Drug Database", ":material/database:"),
+    ("Cancer Cell Lines", ":material/biotech:"),
+    ("Drug–Cancer Comparison", ":material/compare_arrows:"),
+    ("Pathway Analysis", ":material/hub:"),
+    ("SHAP Explainability", ":material/psychology:"),
+    ("Prediction History", ":material/history:"),
+    ("Model Performance", ":material/analytics:"),
+    ("Dataset Management", ":material/folder_open:"),
+    ("About PathDSP", ":material/info:"),
+]
+NAV = [item[0] for item in NAV_ITEMS]
+
+if "page" not in st.session_state:
+    st.session_state.page = "Dashboard"
+
+if "sidebar_collapsed" not in st.session_state:
+    st.session_state.sidebar_collapsed = False
+
 with st.sidebar:
-    st.markdown('<h2 class="pd-login-title">🧬 PathDSP</h2>', unsafe_allow_html=True); st.caption("RESEARCH PLATFORM"); st.markdown("---"); st.caption("WORKSPACE")
-    for item in NAV:
-        if st.button(item, key="nav_"+item, use_container_width=True,
-                     type="primary" if st.session_state.page == item else "secondary"):
-            st.session_state.page = item; st.rerun()
+    if st.session_state.sidebar_collapsed:
+        st.markdown('<div class="pd-sidebar-collapsed"></div>', unsafe_allow_html=True)
+    else:
+        st.markdown('<div class="pd-sidebar-expanded"></div>', unsafe_allow_html=True)
+
+    st.markdown(
+        '<h2 class="pd-login-title">🧬 PathDSP</h2>',
+        unsafe_allow_html=True
+    )
+
+    st.caption("RESEARCH PLATFORM")
+
+    with st.container(key="pd_sidebar_toggle_wrap"):
+        if st.button(
+            "",
+            key="pd_sidebar_toggle",
+            icon=":material/chevron_right:" if st.session_state.sidebar_collapsed else ":material/chevron_left:",
+            use_container_width=True,
+            help="Expand or collapse navigation"
+        ):
+            st.session_state.sidebar_collapsed = not st.session_state.sidebar_collapsed
+            st.rerun()
+
     st.markdown("---")
-    
+    st.caption("WORKSPACE")
+
+    for item, icon in NAV_ITEMS:
+        button_label = "" if st.session_state.sidebar_collapsed else item
+
+        if st.button(
+            button_label,
+            key="nav_" + item,
+            icon=icon,
+            help=item,
+            use_container_width=True,
+            type="primary" if st.session_state.page == item else "secondary"
+        ):
+            st.session_state.page = item
+            st.rerun()
+
+    st.markdown("---")
     st.caption(f"Signed in: {user.get('full_name', user.get('email', 'Researcher'))}")
 
-    if st.button("↪ Logout", use_container_width=True):
+    if st.button("Logout", icon=":material/logout:", use_container_width=True, key="pd_logout"):
         st.session_state.user = None
         st.session_state.page = "Dashboard"
+        st.session_state.sidebar_collapsed = False
         st.rerun()
 
     st.caption("PathDSP Research Prototype")
